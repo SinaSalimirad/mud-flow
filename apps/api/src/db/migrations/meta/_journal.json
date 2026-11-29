@@ -29,6 +29,13 @@
       "when": 1795953045734,
       "tag": "0003_add_wellbore_geometry_programs",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795954580557,
+      "tag": "0004_add_directional_surveys",
+      "breakpoints": true
     }
   ]
 }
