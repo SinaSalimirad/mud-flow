@@ -1,0 +1,36 @@
+import { openapi } from "@elysiajs/openapi";
+import { z } from "zod";
+
+export const apiDocumentation = openapi({
+  path: "/openapi",
+  specPath: "/openapi/json",
+  // Input mode preserves optional create fields and PATCH semantics in generated request schemas.
+  mapJsonSchema: {
+    zod: (schema: z.ZodType) => z.toJSONSchema(schema, { io: "input" }),
+  },
+  documentation: {
+    info: {
+      title: "MudFlow API",
+      version: "1",
+      description:
+        "Controlled development environments only. Authentication and authorization are not implemented. This API is not ready for public or multi-tenant production access. Responses are persisted records and arrays without an envelope; engineering numbers remain numeric and timestamps are ISO strings.",
+    },
+    tags: [
+      {
+        name: "Wellbore Geometry",
+        description:
+          "Actual physical geometry intervals, independent of the planned geometry program. Nested tubular intervals can overlap.",
+      },
+      {
+        name: "Wellbore Geometry Program",
+        description:
+          "Planned drilling and casing sections, independent of actual physical geometry.",
+      },
+      {
+        name: "Wellbore Survey",
+        description:
+          "Measured directional survey inputs. Calculated trajectory results are outside these endpoints.",
+      },
+    ],
+  },
+});
