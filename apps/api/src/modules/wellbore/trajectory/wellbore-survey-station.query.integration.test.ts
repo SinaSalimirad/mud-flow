@@ -5,7 +5,7 @@ import {
   type QueryTestContext,
   testDatabaseUrl,
   withTestWells,
-} from "./query-test-helpers";
+} from "../tests/query-test-helpers";
 
 // Opt in explicitly; normal unit tests neither connect to nor modify an application database.
 describe.skipIf(!testDatabaseUrl)(

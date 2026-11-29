@@ -1,3 +1,3 @@
-export * as wellboreGeometryIntervalsQueries from "./wellbore-geometry-interval.query";
-export * as wellboreGeometryProgramSectionsQueries from "./wellbore-geometry-program-section.query";
-export * as wellboreSurveyStationsQueries from "./wellbore-survey-station.query";
+export * as wellboreGeometryIntervalsQueries from "./geometry/wellbore-geometry-interval.query";
+export * as wellboreGeometryProgramSectionsQueries from "./geometry/wellbore-geometry-program-section.query";
+export * as wellboreSurveyStationsQueries from "./trajectory/wellbore-survey-station.query";

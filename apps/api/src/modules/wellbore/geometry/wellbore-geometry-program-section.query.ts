@@ -3,8 +3,8 @@ import type {
   WellboreGeometryProgramSectionCreate,
   WellboreGeometryProgramSectionUpdate,
 } from "validation";
-import { type DB, db, type Transaction } from "../../db";
-import { wellboreGeometryProgramSections } from "../../db/schema";
+import { type DB, db, type Transaction } from "../../../db";
+import { wellboreGeometryProgramSections } from "../../../db/schema";
 
 export type WellboreGeometryProgramSectionRecord =
   typeof wellboreGeometryProgramSections.$inferSelect;

@@ -3,8 +3,8 @@ import type {
   WellboreGeometryIntervalCreate,
   WellboreGeometryIntervalUpdate,
 } from "validation";
-import { type DB, db, type Transaction } from "../../db";
-import { wellboreGeometryIntervals } from "../../db/schema";
+import { type DB, db, type Transaction } from "../../../db";
+import { wellboreGeometryIntervals } from "../../../db/schema";
 
 export type WellboreGeometryIntervalRecord =
   typeof wellboreGeometryIntervals.$inferSelect;

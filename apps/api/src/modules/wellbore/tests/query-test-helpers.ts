@@ -1,8 +1,8 @@
 import { expect } from "bun:test";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import type { DB, Transaction } from "../../db";
-import { projects, wells } from "../../db/schema";
+import type { DB, Transaction } from "../../../db";
+import { projects, wells } from "../../../db/schema";
 
 export const testDatabaseUrl = process.env.TEST_DATABASE_URL;
 
@@ -22,9 +22,9 @@ export async function openTestDatabase() {
   process.env.DATABASE_URL = testDatabaseUrl;
   // Bun uses NODE_ENV=test; the existing application bootstrap accepts only development/production.
   if (previousNodeEnv === "test") process.env.NODE_ENV = "development";
-  let queries: typeof import("./index");
+  let queries: typeof import("../index");
   try {
-    queries = await import("./index");
+    queries = await import("../index");
   } finally {
     if (previousUrl === undefined) delete process.env.DATABASE_URL;
     else process.env.DATABASE_URL = previousUrl;

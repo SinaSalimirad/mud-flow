@@ -1,13 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { eq } from "drizzle-orm";
-import { wellboreGeometryIntervals } from "../../db/schema";
+import { wellboreGeometryIntervals } from "../../../db/schema";
 import {
   expectPostgresError,
   openTestDatabase,
   type QueryTestContext,
   testDatabaseUrl,
   withTestWells,
-} from "./query-test-helpers";
+} from "../tests/query-test-helpers";
 
 // Opt in explicitly; normal unit tests neither connect to nor modify an application database.
 describe.skipIf(!testDatabaseUrl)(

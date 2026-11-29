@@ -3,8 +3,8 @@ import type {
   WellboreSurveyStationCreate,
   WellboreSurveyStationUpdate,
 } from "validation";
-import { type DB, db, type Transaction } from "../../db";
-import { wellboreSurveyStations } from "../../db/schema";
+import { type DB, db, type Transaction } from "../../../db";
+import { wellboreSurveyStations } from "../../../db/schema";
 
 export type WellboreSurveyStationRecord =
   typeof wellboreSurveyStations.$inferSelect;
