@@ -1,0 +1,49 @@
+import { Elysia } from "elysia";
+import { DomainError } from "./domain-error";
+
+function domainStatus(code: string) {
+  switch (code) {
+    case "WELL_NOT_FOUND":
+    case "GEOMETRY_INTERVAL_NOT_FOUND":
+    case "GEOMETRY_PROGRAM_SECTION_NOT_FOUND":
+    case "SURVEY_STATION_NOT_FOUND":
+      return 404;
+    case "DUPLICATE_PLANNED_SECTION_DEPTH":
+    case "DUPLICATE_SURVEY_STATION":
+    case "RESOURCE_IN_USE":
+      return 409;
+    case "INVALID_GEOMETRY_INTERVAL":
+    case "INVALID_GEOMETRY_PROGRAM_SECTION":
+    case "INVALID_SURVEY_STATION":
+      return 422;
+    default:
+      return undefined;
+  }
+}
+
+/** One global boundary maps known domain errors and keeps unexpected failure details in server logs. */
+export const httpErrorHandler = new Elysia({
+  name: "http-error-handler",
+}).onError({ as: "global" }, ({ code, error, status }) => {
+  if (error instanceof DomainError) {
+    const mappedStatus = domainStatus(error.code);
+    if (mappedStatus)
+      return status(mappedStatus, { code: error.code, message: error.message });
+  }
+  // Response validation failures are server defects; never return the failing persisted data.
+  if (code === "VALIDATION" && error.type !== "response") {
+    return status(422, { code: "VALIDATION_ERROR", message: error.message });
+  }
+  if (code === "PARSE")
+    return status(400, {
+      code: "BAD_REQUEST",
+      message: "Malformed request body.",
+    });
+  if (code === "NOT_FOUND")
+    return status(404, { code: "NOT_FOUND", message: "Route not found." });
+  console.error(error);
+  return status(500, {
+    code: "INTERNAL_ERROR",
+    message: "Something went wrong.",
+  });
+});

@@ -1,25 +1,24 @@
 import { cors } from "@elysiajs/cors";
 import { Elysia } from "elysia";
 import { env } from "./config/env";
+import { apiDocumentation } from "./config/openapi";
+import { httpErrorHandler } from "./lib/errors/http-error-handler";
+import { geometryIntervalsController } from "./modules/wellbore/geometry/wellbore-geometry-interval.controller";
+import { geometryProgramSectionsController } from "./modules/wellbore/geometry/wellbore-geometry-program-section.controller";
+import { surveyStationsController } from "./modules/wellbore/trajectory/wellbore-survey-station.controller";
 
 // App is built separately from the server start so tests can call it without opening a port.
 export const app = new Elysia()
   // The web app runs only in the browser, so it calls the API cross-origin.
   .use(cors({ origin: env.WEB_ORIGIN }))
-  // Never leak an internal error's message or stack to the client; it still goes to the
-  // server log, with the framework's request-scoped error already attached by Elysia.
-  .onError(({ code, error, status }) => {
-    if (code === "VALIDATION") {
-      return status(422, { code: "VALIDATION_ERROR", message: error.message });
-    }
-    if (code === "NOT_FOUND") return;
-
-    console.error(error);
-    return status(500, {
-      code: "INTERNAL_ERROR",
-      message: "Something went wrong.",
-    });
-  });
+  .use(httpErrorHandler)
+  .use(apiDocumentation)
+  .group("/api/v1", (api) =>
+    api
+      .use(geometryIntervalsController)
+      .use(geometryProgramSectionsController)
+      .use(surveyStationsController),
+  );
 
 // The web app imports only this type (never the runtime code) so Eden can infer every route.
 export type App = typeof app;
