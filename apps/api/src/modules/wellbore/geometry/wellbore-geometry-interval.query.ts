@@ -49,6 +49,26 @@ export async function findByIdAndWellId(
   return record;
 }
 
+/** Hold a row lock through the caller transaction so merged PATCH validation sees the latest state. */
+export async function findByIdAndWellIdForUpdate(
+  recordId: string,
+  wellId: string,
+  executor: Transaction,
+): Promise<WellboreGeometryIntervalRecord | undefined> {
+  const [record] = await executor
+    .select()
+    .from(wellboreGeometryIntervals)
+    .where(
+      and(
+        eq(wellboreGeometryIntervals.id, recordId),
+        eq(wellboreGeometryIntervals.well_id, wellId),
+      ),
+    )
+    .limit(1)
+    .for("update");
+  return record;
+}
+
 export async function create(
   wellId: string,
   data: WellboreGeometryIntervalCreate,
