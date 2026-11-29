@@ -1,7 +1,6 @@
 import { cors } from "@elysiajs/cors";
 import { Elysia } from "elysia";
 import { env } from "./config/env";
-import { projectsRoutes } from "./modules/projects/projects.routes";
 
 // App is built separately from the server start so tests can call it without opening a port.
 export const app = new Elysia()
@@ -21,10 +20,6 @@ export const app = new Elysia()
       message: "Something went wrong.",
     });
   })
-  .get("/health", () => ({
-    data: { status: "ok" },
-  }))
-  .use(projectsRoutes);
 
 // The web app imports only this type (never the runtime code) so Eden can infer every route.
 export type App = typeof app;

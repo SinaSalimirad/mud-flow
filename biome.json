@@ -14,7 +14,10 @@
       "!dist",
       "!build",
       "!**/*.svg",
-      "!.claude"
+      "!.claude",
+      "!.codex",
+      "!AGENTS.md",
+      "!apps/api/src/db/migrations/meta"
     ]
   },
   "formatter": {
