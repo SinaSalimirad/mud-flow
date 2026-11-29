@@ -5,6 +5,7 @@ export const projectStatuses = [
   "active",
   "pending",
   "finished",
+  "suspended",
 ] as const;
 export const projectStatusSchema = z.enum(projectStatuses);
 export type ProjectStatus = z.infer<typeof projectStatusSchema>;
@@ -23,6 +24,7 @@ export const projectCreateSchema = z
     organizationId: z.uuid(),
     name: z.string().trim().min(1).max(255),
     description: z.string().nullish(),
+    field: z.string().trim().min(1),
     startDate: projectDateSchema.nullish(),
     endDate: projectDateSchema.nullish(),
     currency: projectCurrencySchema.nullish(),

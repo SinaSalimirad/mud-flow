@@ -22,6 +22,7 @@ export const projects = pgTable(
     name: varchar({ length: 255 }).notNull(),
     description: text(),
     status: projectStatus().notNull().default("pending"),
+    field: text().notNull(),
     startDate: date(),
     endDate: date(),
     currency: varchar({ length: 3 }),
@@ -31,6 +32,7 @@ export const projects = pgTable(
   (table) => [
     index("projects_organization_id_idx").on(table.organizationId),
     check("projects_name_not_blank", sql`${table.name} ~ '[^[:space:]]'`),
+    check("projects_field_not_blank", sql`${table.field} ~ '[^[:space:]]'`),
     check(
       "projects_dates_in_order",
       sql`${table.endDate} >= ${table.startDate}`,
