@@ -10,7 +10,13 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "bun run --filter '*' typecheck",
-    "build": "bun run --filter './apps/*' build"
+    "build": "bun run --filter './apps/*' build",
+    "test": "bun run --cwd apps/api test",
+    "test:unit": "bun run --cwd apps/api test:unit",
+    "test:integration": "bun run --cwd apps/api test:integration",
+    "test:e2e": "bun run --cwd apps/api test:e2e",
+    "test:concurrency": "bun run --cwd apps/api test:concurrency",
+    "test:db:init": "bun run --cwd apps/api test:db:init"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
