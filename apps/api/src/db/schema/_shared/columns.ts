@@ -15,3 +15,8 @@ export const timestamps = {
     .defaultNow()
     .$onUpdate(() => new Date()),
 };
+
+export const archived = {
+  // archived_by: user reference (in-future)
+  archived_at: timestamp("archived_at", { withTimezone: true }),
+};
