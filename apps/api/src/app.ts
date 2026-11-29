@@ -19,7 +19,7 @@ export const app = new Elysia()
       code: "INTERNAL_ERROR",
       message: "Something went wrong.",
     });
-  })
+  });
 
 // The web app imports only this type (never the runtime code) so Eden can infer every route.
 export type App = typeof app;
