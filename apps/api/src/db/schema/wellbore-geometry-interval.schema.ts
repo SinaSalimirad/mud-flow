@@ -8,15 +8,14 @@ import {
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
+import { wellboreSectionTypes } from "validation";
 import { id, timestamps } from "./_shared/columns";
 import { wells } from "./well.schema";
 
-export const wellboreSectionType = pgEnum("wellbore_section_type", [
-  "conductor",
-  "casing",
-  "liner",
-  "open-hole",
-]);
+export const wellboreSectionType = pgEnum(
+  "wellbore_section_type",
+  wellboreSectionTypes,
+);
 
 /**
  * Actual physical geometry from Excel WBG; each record is one conductor, casing,
