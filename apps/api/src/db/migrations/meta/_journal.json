@@ -15,6 +15,20 @@
       "when": 1795949150174,
       "tag": "0001_complete_project_and_well_schemas",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795951753471,
+      "tag": "0002_add_wellbore_geometries",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795953045734,
+      "tag": "0003_add_wellbore_geometry_programs",
+      "breakpoints": true
     }
   ]
 }
