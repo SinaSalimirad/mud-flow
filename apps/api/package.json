@@ -8,10 +8,15 @@
   "scripts": {
     "dev": "bun --watch src/index.ts",
     "start": "bun src/index.ts",
-    "test": "bun test",
+    "test": "bun scripts/test.ts all",
     "typecheck": "tsc --noEmit",
     "db:generate": "bun --bun drizzle-kit generate",
-    "db:migrate": "bun src/db/migrate.ts"
+    "db:migrate": "bun src/db/migrate.ts",
+    "test:unit": "bun scripts/test.ts unit",
+    "test:integration": "bun scripts/test.ts integration",
+    "test:e2e": "bun scripts/test.ts e2e",
+    "test:concurrency": "bun scripts/test.ts concurrency",
+    "test:db:init": "bun scripts/test.ts init"
   },
   "dependencies": {
     "@elysiajs/cors": "^1.4.3",

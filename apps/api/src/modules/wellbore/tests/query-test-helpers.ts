@@ -1,46 +1,30 @@
 import { expect } from "bun:test";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
 import type { DB, Transaction } from "../../../db";
 import { projects, wells } from "../../../db/schema";
+import { openGuardedTestPool, testDatabaseConfig } from "./test-database";
 
-export const testDatabaseUrl = process.env.TEST_DATABASE_URL;
-
-/** Run integration tests with TEST_DATABASE_URL selecting an already migrated database ending in _test. */
+/** The test runner validates the dedicated target before loading any application modules. */
 export async function openTestDatabase() {
-  if (
-    !testDatabaseUrl ||
-    !new URL(testDatabaseUrl).pathname.endsWith("_test")
-  ) {
+  const config = testDatabaseConfig();
+  if (process.env.DATABASE_URL !== config.url)
     throw new Error(
-      "TEST_DATABASE_URL must select a dedicated database ending in _test.",
+      "Run database tests through the test runner so DATABASE_URL selects the guarded test database before imports.",
     );
-  }
-  // Query imports initialize the normal pool, but every test query uses the dedicated executor.
-  const previousUrl = process.env.DATABASE_URL;
-  const previousNodeEnv = process.env.NODE_ENV;
-  process.env.DATABASE_URL = testDatabaseUrl;
-  // Bun uses NODE_ENV=test; the existing application bootstrap accepts only development/production.
-  if (previousNodeEnv === "test") process.env.NODE_ENV = "development";
-  let queries: typeof import("../index");
+  const pool = await openGuardedTestPool();
   try {
-    queries = await import("../index");
-  } finally {
-    if (previousUrl === undefined) delete process.env.DATABASE_URL;
-    else process.env.DATABASE_URL = previousUrl;
-    if (previousNodeEnv === "test") process.env.NODE_ENV = previousNodeEnv;
+    const queries = await import("../index");
+    return {
+      database: drizzle(pool, { casing: "snake_case" }),
+      queries,
+      close: () => pool.end(),
+    };
+  } catch (error) {
+    await pool.end();
+    throw error;
   }
-  const pool = new Pool({
-    connectionString: testDatabaseUrl,
-    max: 4,
-    connectionTimeoutMillis: 5000,
-  });
-  return {
-    database: drizzle(pool, { casing: "snake_case" }),
-    queries,
-    close: () => pool.end(),
-  };
 }
+
 export type QueryTestContext = Awaited<ReturnType<typeof openTestDatabase>>;
 
 type TestWells = { wellA: string; wellB: string };
