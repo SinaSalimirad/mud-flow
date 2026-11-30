@@ -41,7 +41,7 @@ export const solidsControlController = new Elysia({
     const input = solidsControlConfigurationCreateSchema.parse({
       name: snapshot.name,
       description: snapshot.description,
-        equipment: snapshot.equipment,
+      equipment: snapshot.equipment,
     });
     return summarizeSolidsControl(input);
   }, {

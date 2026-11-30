@@ -25,7 +25,7 @@ const configurationShape = {
 export const solidsControlConfigurationCreateSchema = z.strictObject({
   ...configurationShape,
   equipment: z.array(solidsControlEquipmentSchema).min(1).max(50),
-}).refine((input) => new Set(input.equipment.map((pump) => pump.name.toLowerCase())).size === input.equipment.length, {
+}).refine((input) => new Set(input.equipment.map((item) => item.name.toLowerCase())).size === input.equipment.length, {
   path: ["equipment"], error: "Equipment names must be unique within the configuration.",
 });
 export type SolidsControlConfigurationCreate = z.infer<typeof solidsControlConfigurationCreateSchema>;
