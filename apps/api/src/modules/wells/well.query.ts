@@ -3,12 +3,18 @@ import type { WellListQuery } from "validation";
 import { type DB, db, type Transaction } from "../../db";
 import { projects, wells } from "../../db/schema";
 
-export async function findPage({ page, page_size }: WellListQuery) {
+export async function findPage({ page, page_size, project_id }: WellListQuery) {
   return db
     .select({ id: wells.id, name: wells.name, project_name: projects.name })
     .from(wells)
     .innerJoin(projects, eq(wells.project_id, projects.id))
-    .where(and(isNull(wells.archived_at), isNull(projects.archived_at)))
+    .where(
+      and(
+        isNull(wells.archived_at),
+        isNull(projects.archived_at),
+        project_id ? eq(wells.project_id, project_id) : undefined,
+      ),
+    )
     .orderBy(asc(wells.name), asc(wells.id))
     .limit(page_size + 1)
     .offset((page - 1) * page_size);

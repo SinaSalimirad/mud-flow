@@ -3,6 +3,7 @@ import { Elysia } from "elysia";
 import { env } from "./config/env";
 import { apiDocumentation } from "./config/openapi";
 import { httpErrorHandler } from "./lib/errors/http-error-handler";
+import { projectsController } from "./modules/projects/projects.routes";
 import { geometryIntervalsController } from "./modules/wellbore/geometry/wellbore-geometry-interval.controller";
 import { geometryProgramSectionsController } from "./modules/wellbore/geometry/wellbore-geometry-program-section.controller";
 import { surveyStationsController } from "./modules/wellbore/trajectory/wellbore-survey-station.controller";
@@ -16,6 +17,7 @@ export const app = new Elysia()
   .use(apiDocumentation)
   .group("/api/v1", (api) =>
     api
+      .use(projectsController)
       .use(wellsController)
       .use(geometryIntervalsController)
       .use(geometryProgramSectionsController)
