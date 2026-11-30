@@ -1,4 +1,4 @@
-import { Link, Outlet } from "@tanstack/react-router";
+import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   Compass,
   Database,
@@ -37,6 +37,7 @@ function initialDark() {
 }
 
 export function AppShell() {
+  const inWellbore = useRouterState({ select: (state) => state.location.pathname.startsWith("/wellbore/") });
   const [dark, setDark] = useState(initialDark);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEffect(() => {
@@ -90,11 +91,10 @@ export function AppShell() {
           </Link>
           <Link
             to="/wellbore/geometry"
-            activeOptions={{ exact: false }}
-            activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground" }}
             className={cn(
               buttonVariants({ variant: "ghost" }),
               "w-full justify-start",
+              inWellbore && "bg-sidebar-accent text-sidebar-accent-foreground",
             )}
             onClick={() => setSidebarOpen(false)}
           >

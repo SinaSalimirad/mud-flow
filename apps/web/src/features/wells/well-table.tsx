@@ -61,7 +61,7 @@ export function WellTable({ rows }: { rows: WellManagementListItem[] }) {
           <tbody>
             {table.getRowModel().rows.map((row) => (
               <tr key={row.original.id} className="border-b last:border-0 hover:bg-muted/30">
-                {row.getVisibleCells().map((cell) => <td key={cell.id} className="px-4 py-3 capitalize">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>)}
+                {row.getVisibleCells().map((cell) => <td key={cell.id} className="px-4 py-3">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>)}
               </tr>
             ))}
           </tbody>

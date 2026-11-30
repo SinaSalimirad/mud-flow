@@ -12,7 +12,7 @@ import { getApi, readResponse } from "@/lib/api-client";
 export const wellKeys = {
   all: ["wells"] as const,
   picker: (page: number, projectId?: string) =>
-    ["wells", "picker", projectId, page] as const,
+    projectId ? ["wells", "project", projectId, page] as const : ["wells", page] as const,
   management: (input: WellManagementListQuery) =>
     ["wells", "management", input] as const,
   detail: (id: string) => ["wells", "detail", id] as const,

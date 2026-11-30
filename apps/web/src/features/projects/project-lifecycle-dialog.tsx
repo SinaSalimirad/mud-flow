@@ -18,7 +18,7 @@ export function ProjectLifecycleDialog({
   const restoring = project.archived_at !== null;
   const action = restoring ? "Restore" : "Archive";
   const client = useQueryClient();
-  const { selectedProjectId, clearWell } = useSelectedWell();
+  const { well, selectedProjectId, clearWell } = useSelectedWell();
   const mutation = useMutation({
     mutationFn: () =>
       restoring
@@ -27,7 +27,7 @@ export function ProjectLifecycleDialog({
     onSuccess: async (record) => {
       await client.cancelQueries({ queryKey: projectKeys.detail(record.id), exact: true });
       client.setQueryData(projectKeys.detail(record.id), record);
-      if (record.archived_at !== null && selectedProjectId === record.id) clearWell();
+      if (record.archived_at !== null && selectedProjectId === record.id && well) clearWell(well.id);
       await Promise.all([
         client.invalidateQueries({ queryKey: projectKeys.all }),
         client.invalidateQueries({ queryKey: wellKeys.all }),

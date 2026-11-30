@@ -58,6 +58,7 @@ export function SelectedWellProvider({ children }: { children: ReactNode }) {
   );
   const error = selection ? detail.error ?? project.error : null;
   const verified = !!selection && !!detail.data && !!project.data && !error && !archived &&
+    detail.isFetchedAfterMount && project.isFetchedAfterMount &&
     detail.data.id === selection.id && project.data.id === detail.data.project_id;
   let status: SelectionStatus = "empty";
   if (selection) {

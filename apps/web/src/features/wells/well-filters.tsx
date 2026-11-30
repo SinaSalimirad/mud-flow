@@ -40,7 +40,10 @@ export function WellFilters({ value, onChange, fetching, refresh }: {
       ...value,
       [key]: selected || undefined,
     });
-    if (result.success) onChange(result.data);
+    if (result.success) {
+      const { page: _page, page_size: _pageSize, ...filters } = result.data;
+      onChange(filters);
+    }
   }
   return (
     <div className="space-y-4 border-b p-4">
