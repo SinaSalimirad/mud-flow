@@ -17,7 +17,8 @@ function calculations(input: DailyReportPayload, sources: Sources) {
     // The preview uses exactly the geometry stored in this report, not a second live query.
     hydraulics = calculateHydraulics({
       selection: { drill_string_id: drill_string.id, pump_configuration_id: pumps.id, mud_property_configuration_id: mud.id,
-        sample_position: input.hydraulic_sample_position, tvd_m: input.tvd_m, surface_loss_psi: input.surface_loss_psi, bit_model: input.bit_model },
+        sample_position: input.hydraulic_sample_position,
+        tvd_m: input.bit_depth_m === drill?.total_length_m && input.tvd_m !== null && input.tvd_m > 0 ? input.tvd_m : null, surface_loss_psi: input.surface_loss_psi, bit_model: input.bit_model },
       drill_string, pumps, sample, geometry,
     });
   }
