@@ -6,7 +6,6 @@ import { Card } from "@/components/ui/card";
 import { useSelectedWell } from "./selected-well";
 
 const futureModules = [
-  { name: "Solids Control", description: "Surface equipment", icon: Database },
   { name: "Mud Pits", description: "Surface volumes", icon: Droplets },
   { name: "Daily Mud Reports", description: "Operational reporting", icon: FileText },
 ];
@@ -23,7 +22,7 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
   return (
     <section aria-labelledby="engineering-heading" className="space-y-3">
       <h2 id="engineering-heading" className="font-semibold">Engineering workspace</h2>
-      {unavailable && <p className="text-sm text-muted-foreground">Restore the well and its project before opening an active engineering workspace. Drill string and pump history remain readable.</p>}
+      {unavailable && <p className="text-sm text-muted-foreground">Restore the well and its project before opening an active engineering workspace. Drill string, pump and solids control history remain readable.</p>}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <Card className="space-y-3 p-4">
           <Compass className="size-6 text-primary" />
@@ -39,6 +38,11 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
           <Waves className="size-6 text-primary" />
           <div><h3 className="font-medium">Mud Pumps</h3><p className="text-sm text-muted-foreground">Equipment, operating conditions and circulation output.</p></div>
           <Link to="/wells/$wellId/pumps" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View history" : "Open configurations"} <ArrowUpRight /></Link>
+        </Card>
+        <Card className="space-y-3 p-4">
+          <Database className="size-6 text-primary" />
+          <div><h3 className="font-medium">Solids Control</h3><p className="text-sm text-muted-foreground">Equipment, screen designations and operating hours.</p></div>
+          <Link to="/wells/$wellId/solids-control" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View history" : "Open configurations"} <ArrowUpRight /></Link>
         </Card>
         {futureModules.map(({ name, description, icon: Icon }) => (
           <Card key={name} className="space-y-3 p-4">
