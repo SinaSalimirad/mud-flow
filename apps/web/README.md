@@ -4,17 +4,15 @@ React + Vite, Tailwind CSS v4, local shadcn-compatible Radix components, TanStac
 
 ## Run locally
 
-From the repository root, after applying the patch:
+From the repository root:
 
 ```sh
-bun install
+bun install --frozen-lockfile
 cp apps/web/.env.example apps/web/.env
 bunx biome check --write apps/web
 bun run --cwd apps/web typecheck
 bun run --cwd apps/web build
 ```
-
-Commit the regenerated `bun.lock` after verification. Do not use a frozen install until the new dependencies have been resolved. The patch intentionally does not fabricate a lockfile.
 
 Configure the existing API and PostgreSQL according to the API documentation. Keep the API on a controlled development network because authentication is not implemented. The default browser origin is `http://localhost:4000`; configure `WEB_ORIGIN` on the API to match the actual browser origin and `VITE_API_URL` to match the API origin. Default API port is 4001. Then start the API and web workspaces:
 
@@ -71,4 +69,4 @@ deletions you make. It does not reset or repair an existing demo or modify other
 
 After installing dependencies, verify the workspace typecheck, production build, repository lint, and existing API tests using the guarded test database. Open a development well and test all three resources: create, edit, refresh, select, filter, paginate, delete, invalid input and conflict response. Confirm that a changed section type requires clearing incompatible properties and that the preview updates after mutation.
 
-The patch has only been syntax-checked offline; dependency resolution, full type checking, Vite build, browser rendering and live API calls have not been verified. Do not merge or deploy until these checks pass.
+Browser rendering and interactive flows need manual verification with the API running.

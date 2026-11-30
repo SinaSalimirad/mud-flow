@@ -76,7 +76,7 @@ A deliberate PostgreSQL lock timeout exercises the real HTTP 500 boundary. Its d
 
 ## OpenAPI limitations
 
-Existing contract tests verify all fifteen operations, request/response shapes, nullable fields, UUID parameters, unique operation IDs, units, examples, status codes, and absence of security declarations. E2E tests additionally compare the emitted paths to the actual app routes.
+Existing contract tests verify all fifteen wellbore operations plus the paginated well-list endpoint, request/response shapes, nullable fields, UUID path parameters, pagination query parameters, unique operation IDs, units, examples, status codes, and absence of security declarations. E2E tests additionally compare all sixteen emitted operations to the actual app routes.
 
 Custom Zod refinements are not fully represented in the generated JSON Schema: decimal-scale checks lack a generated `multipleOf`, empty-PATCH rejection lacks `minProperties`, and cross-field/merged-state engineering rules are enforced by runtime validation and services. Their operation descriptions document engineering intent. Tests explicitly preserve the stronger runtime behavior instead of relaxing it to match documentation. NaN is not a valid JSON number; literal NaN is malformed JSON, overflowed JSON numbers are rejected by validation, and PostgreSQL NaN is tested directly.
 

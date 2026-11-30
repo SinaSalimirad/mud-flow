@@ -48,13 +48,17 @@ describe("runtime and OpenAPI agreement", () => {
       )
       .sort();
     const registered = context.app.routes
-      .filter((route) => route.path.startsWith("/api/v1/wells/"))
+      .filter(
+        (route) =>
+          route.path === "/api/v1/wells" ||
+          route.path.startsWith("/api/v1/wells/"),
+      )
       .map(
         (route) => `${route.method} ${route.path.replace(/:([^/]+)/g, "{$1}")}`,
       )
       .sort();
     expect(described).toEqual(registered);
-    expect(described).toHaveLength(15);
+    expect(described).toHaveLength(16);
     expect(document.security).toBeUndefined();
   });
 
