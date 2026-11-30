@@ -48,10 +48,12 @@ function SnapshotDetails({ snapshot, writable, onRevision, openSnapshot }: {
 }
 
 function DrillStringWorkspace({ wellId }: { wellId: string }) {
-  const well = useQuery(wellApi.detail(wellId));
+  const well = useQuery({ ...wellApi.detail(wellId), refetchOnWindowFocus: "always", refetchInterval: 30_000 });
   const parent = useQuery({
     ...projectApi.detail(well.data?.project_id ?? ""),
     enabled: !!well.data,
+    refetchOnWindowFocus: "always",
+    refetchInterval: 30_000,
   });
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState<string>();
@@ -60,6 +62,7 @@ function DrillStringWorkspace({ wellId }: { wellId: string }) {
   const id = selectedId ?? list.data?.data[0]?.id;
   const detail = useQuery({ ...drillStringApi.detail(wellId, id ?? ""), enabled: !!id && !!well.data });
   const writable = !!well.data && !!parent.data && !well.error && !parent.error &&
+    well.isFetchedAfterMount && parent.isFetchedAfterMount &&
     well.data.archived_at === null && parent.data.archived_at === null;
   if (well.isPending) return <WellSkeleton />;
   if (well.error || !well.data) return <div className="p-6">{well.error && <WellQueryError error={well.error} retry={() => { void well.refetch(); }} />}<Link to="/wells" className="mt-4 inline-block text-sm text-primary">Back to wells</Link></div>;

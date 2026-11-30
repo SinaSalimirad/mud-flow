@@ -1,6 +1,7 @@
 import { projectCreateSchema, wellCreateSchema } from "validation";
 import { env } from "../config/env";
 import { closeDb, db } from "./index";
+import { seedDrillString } from "./seed-drill-string";
 import {
   projects,
   wellboreGeometryIntervals,
@@ -122,8 +123,10 @@ try {
   console.log(
     `Created ${management.projectCount} management projects and ${management.wellCount} wells; existing records were preserved.`,
   );
+  const drillStrings = await seedDrillString();
+  console.log(`Created ${drillStrings} drill string snapshots; existing records were preserved.`);
   console.log(`Well ID: ${demoWellId}`);
-  console.log(`Open ${env.WEB_ORIGIN} and select DEMO-01 for geometry, or open /wells and /projects for management.`);
+  console.log(`Open ${env.WEB_ORIGIN} and select DEMO-01 for geometry and drill string, or open /wells and /projects for management.`);
 } catch (error) {
   console.error("Seed failed", error);
   process.exitCode = 1;

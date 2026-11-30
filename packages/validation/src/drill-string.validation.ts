@@ -106,9 +106,10 @@ export const drillStringSelectSchema = drillStringSummarySchema.extend({
 export type DrillString = z.infer<typeof drillStringSelectSchema>;
 export const drillStringParamsSchema = z.strictObject({ wellId: z.uuid(), configurationId: z.uuid() });
 export const drillStringWellParamsSchema = z.strictObject({ wellId: z.uuid() });
+const paginationNumber = z.union([z.string().trim().min(1), z.number()]).pipe(z.coerce.number<string | number>().int().min(1));
 export const drillStringListQuerySchema = z.object({
-  page: z.coerce.number().int().min(1).max(100_000).default(1),
-  page_size: z.coerce.number().int().min(1).max(100).default(20),
+  page: paginationNumber.pipe(z.number().max(100_000)).default(1),
+  page_size: paginationNumber.pipe(z.number().max(100)).default(20),
 });
 export type DrillStringListQuery = z.infer<typeof drillStringListQuerySchema>;
 export const drillStringListResponseSchema = z.strictObject({

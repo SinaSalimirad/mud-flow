@@ -43,10 +43,12 @@ function DraftSelect<T extends string>({ label, value, options, onChange }: {
   );
 }
 
-export function ComponentEditor({ component, index, count, onChange, move, remove }: {
+export function ComponentEditor({ component, index, count, canMoveUp, canMoveDown, onChange, move, remove }: {
   component: ComponentDraft;
   index: number;
   count: number;
+  canMoveUp: boolean;
+  canMoveDown: boolean;
   onChange: (component: ComponentDraft) => void;
   move: (offset: number) => void;
   remove: () => void;
@@ -59,8 +61,8 @@ export function ComponentEditor({ component, index, count, onChange, move, remov
       <div className="flex items-center justify-between gap-2">
         <h4 className="text-sm font-medium">Component {index + 1}</h4>
         <div className="flex gap-1">
-          <Button variant="ghost" size="icon" aria-label={`Move component ${index + 1} up`} disabled={index === 0 || component.length_mode === "remainder"} onClick={() => move(-1)}><ArrowUp /></Button>
-          <Button variant="ghost" size="icon" aria-label={`Move component ${index + 1} down`} disabled={index === count - 1 || component.length_mode === "remainder"} onClick={() => move(1)}><ArrowDown /></Button>
+          <Button variant="ghost" size="icon" aria-label={`Move component ${index + 1} up`} disabled={!canMoveUp} onClick={() => move(-1)}><ArrowUp /></Button>
+          <Button variant="ghost" size="icon" aria-label={`Move component ${index + 1} down`} disabled={!canMoveDown} onClick={() => move(1)}><ArrowDown /></Button>
           <Button variant="ghost" size="icon" aria-label={`Remove component ${index + 1}`} disabled={count <= 1} onClick={remove}><Trash2 /></Button>
         </div>
       </div>

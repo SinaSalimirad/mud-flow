@@ -81,6 +81,8 @@ export function DrillStringEditor({ wellId, snapshot, onClose, onSaved, writable
                   <div className="flex items-center justify-between gap-2 border-t pt-4"><h3 className="font-semibold">Ordered components</h3><Button variant="outline" size="sm" disabled={draft.components.length >= 200} onClick={() => change({ ...draft, components: [...draft.components, blankComponent()] })}><Plus /> Add tool</Button></div>
                   {draft.components.map((component, index) => (
                     <ComponentEditor key={component.key} component={component} index={index} count={draft.components.length}
+                      canMoveUp={index > 0 && component.length_mode !== "remainder" && draft.components[index - 1]?.length_mode !== "remainder"}
+                      canMoveDown={index < draft.components.length - 1 && component.length_mode !== "remainder" && draft.components[index + 1]?.length_mode !== "remainder"}
                       onChange={(value) => change({ ...draft, components: draft.components.map((row, i) => i === index ? value : row) })}
                       move={(offset) => change(moveComponent(draft, index, offset))}
                       remove={() => change({ ...draft, components: draft.components.filter((_, i) => i !== index) })} />
