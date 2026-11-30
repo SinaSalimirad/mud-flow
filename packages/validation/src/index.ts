@@ -7,3 +7,4 @@ export * from "./wellbore-survey-station.validation";
 export * from "./drill-string.validation";
 export * from "./drill-string-calculations.validation";
 export * from "./pump.validation";
+export * from "./solids-control.validation";
