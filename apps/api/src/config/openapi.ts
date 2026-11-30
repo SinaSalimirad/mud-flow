@@ -16,6 +16,7 @@ export const apiDocumentation = openapi({
         "Controlled development environments only. Authentication and authorization are not implemented. This API is not ready for public or multi-tenant production access. Single-resource responses are persisted records; paginated collections include data and meta; engineering numbers remain numeric and timestamps are ISO strings.",
     },
     tags: [
+      { name: "Mud Pumps", description: "Immutable pump configurations and nominal circulation calculations." },
       { name: "Drill String", description: "Immutable configuration revisions, tubular volume calculations, TFA and current-geometry annular preview." },
       {
         name: "Wells",
