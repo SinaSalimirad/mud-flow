@@ -3,6 +3,7 @@ import { DomainError } from "./domain-error";
 
 function domainStatus(code: string) {
   switch (code) {
+    case "DAILY_REPORT_NOT_FOUND":
     case "INVENTORY_PRODUCT_NOT_FOUND":
     case "MUD_PROPERTY_CONFIGURATION_NOT_FOUND":
     case "MUD_PIT_CONFIGURATION_NOT_FOUND":
@@ -17,6 +18,7 @@ function domainStatus(code: string) {
       return 404;
     case "DUPLICATE_PLANNED_SECTION_DEPTH":
     case "DUPLICATE_SURVEY_STATION":
+    case "DAILY_REPORT_CONFLICT":
     case "INVENTORY_CONFLICT":
     case "MUD_PROPERTY_CONFIGURATION_REVISION_EXISTS":
     case "MUD_PIT_CONFIGURATION_REVISION_EXISTS":
@@ -28,6 +30,7 @@ function domainStatus(code: string) {
     case "WELL_ARCHIVED":
     case "DUPLICATE_WELL_NAME":
       return 409;
+    case "INVALID_DAILY_REPORT":
     case "INVALID_HYDRAULICS":
     case "INVALID_INVENTORY":
     case "INVALID_MUD_PROPERTY_CONFIGURATION":

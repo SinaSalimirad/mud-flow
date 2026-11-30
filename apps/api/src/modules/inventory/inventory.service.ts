@@ -15,7 +15,7 @@ function closing(record: query.MovementRecord) {
   return result;
 }
 
-function serializeMovement(record: query.MovementRecord, product: query.ProductRecord) {
+export function serializeMovement(record: query.MovementRecord, product: query.ProductRecord) {
   return { ...record, created_at: record.created_at.toISOString(), final_stock: closing(record), used_cost: calculateUsedCost(record), product: serializeProduct(product) };
 }
 
