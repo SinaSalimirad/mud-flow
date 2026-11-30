@@ -6,6 +6,7 @@ import {
   wellboreGeometryIntervalDataSchema,
   wellboreSectionTypes,
 } from "validation";
+import { drillStringKeys } from "@/features/drill-string/drill-string.api";
 import {
   type EditorField,
   formString,
@@ -120,10 +121,10 @@ export function GeometryEditor({
         } else {
           await intervalApi.create(wellId, data);
         }
-        await client.invalidateQueries({
-          queryKey: wellboreKeys.intervals(wellId),
-          exact: true,
-        });
+        await Promise.all([
+          client.invalidateQueries({ queryKey: wellboreKeys.intervals(wellId), exact: true }),
+          client.invalidateQueries({ queryKey: drillStringKeys.annularScope(wellId) }),
+        ]);
         return true;
       }}
       onClose={onClose}

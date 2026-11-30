@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { DrillStringPage } from "@/features/drill-string/drill-string-page";
 import { ProjectDetails } from "@/features/projects/project-details";
 import { ProjectsPage } from "@/features/projects/projects-page";
 import {
@@ -94,6 +95,24 @@ const wellRoute = createRoute({
     return <WellDetails wellId={wellId} />;
   },
 });
+const drillStringRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/drill-string",
+  component: function ActiveDrillStringRoute() {
+    const { well, status, error, retry } = useSelectedWell();
+    if (status === "checking") return <p role="status" className="p-6 text-sm text-muted-foreground">Verifying selected well…</p>;
+    if (well) return <DrillStringPage key={well.id} wellId={well.id} />;
+    return <div className="space-y-3 p-6"><h1 className="font-semibold">Select a well</h1><p className="text-sm text-muted-foreground">Choose an available well in the header or open a well from the directory.</p>{error && <><p role="alert" className="text-sm text-destructive">{error.message}</p><Button variant="outline" onClick={retry}>Retry verification</Button></>}<Link to="/wells" className={buttonVariants({ variant: "outline" })}>Well directory</Link></div>;
+  },
+});
+const historicalDrillStringRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/wells/$wellId/drill-string",
+  component: function WellDrillStringRoute() {
+    const { wellId } = historicalDrillStringRoute.useParams();
+    return <DrillStringPage key={wellId} wellId={wellId} />;
+  },
+});
 const actualRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/wellbore/geometry",
@@ -117,6 +136,8 @@ export const router = createRouter({
     projectRoute,
     wellsRoute,
     wellRoute,
+    drillStringRoute,
+    historicalDrillStringRoute,
     actualRoute,
     programRoute,
     surveyRoute,

@@ -34,7 +34,8 @@ function validate(input: DrillStringCreate) {
 async function details(record: query.ConfigurationRecord, executor: DB | Transaction) {
   const components = await query.findComponents(record.id, executor);
   const bit = await query.findBit(record.id, executor);
-  return { ...record, components, bit };
+  const successor = await query.findSuccessor(record.id, executor);
+  return { ...record, components, bit, successor_id: successor?.id ?? null };
 }
 
 export async function findPage(wellId: string, input: DrillStringListQuery, executor: DB | Transaction = db) {

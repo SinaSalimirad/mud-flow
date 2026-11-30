@@ -1,5 +1,7 @@
 import { Elysia } from "elysia";
 import {
+  drillStringAnnularResultSchema,
+  drillStringCalculationSchema,
   drillStringCreateSchema,
   drillStringListQuerySchema,
   drillStringListResponseSchema,
@@ -10,6 +12,7 @@ import {
 import { z } from "zod";
 import { serializeConfiguration, serializeDrillString } from "./drill-string.http";
 import * as service from "./drill-string.service";
+import * as calculations from "./drill-string.calculations";
 
 const errorSchema = z.strictObject({ code: z.string(), message: z.string() });
 const errors = { 400: errorSchema, 404: errorSchema, 409: errorSchema, 422: errorSchema, 500: errorSchema };
@@ -33,6 +36,18 @@ export const drillStringController = new Elysia({
     params: drillStringParamsSchema,
     response: { 200: drillStringSelectSchema, ...errors },
     detail: { tags, operationId: "getDrillStringConfiguration", summary: "Read an immutable snapshot", description: "Components are ordered from surface to bottom. Missing diameters are null, not zero. No derived engineering volumes are returned." },
+  })
+  .get("/:configurationId/calculations", async ({ params }) =>
+    calculations.calculateSnapshot(params.wellId, params.configurationId), {
+    params: drillStringParamsSchema,
+    response: { 200: drillStringCalculationSchema, ...errors },
+    detail: { tags, operationId: "calculateDrillStringSnapshot", summary: "Calculate snapshot volumes and TFA", description: "Uniform tubular model only. Unknown tool geometry makes complete totals null; modeled subtotals are returned separately. No intermediate rounding." },
+  })
+  .get("/:configurationId/annular-preview", async ({ params }) =>
+    calculations.calculateAnnularPreview(params.wellId, params.configurationId), {
+    params: drillStringParamsSchema,
+    response: { 200: drillStringAnnularResultSchema, ...errors },
+    detail: { tags, operationId: "previewDrillStringAnnularVolume", summary: "Preview annular volume", description: "Current actual wellbore geometry, assuming the assembly begins at MD zero. Not a historical geometry snapshot or clearance certification. Missing, ambiguous or unmodeled intervals return null." },
   })
   .post("", async ({ params, body, status }) =>
     status(201, serializeDrillString(await service.create(params.wellId, body))), {
