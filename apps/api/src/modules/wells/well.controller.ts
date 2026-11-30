@@ -10,6 +10,7 @@ export const wellsController = new Elysia({
   response: { 200: wellListResponseSchema },
   detail: {
     tags: ["Wells"],
+    operationId: "listWells",
     summary: "List wells for workspace selection",
     description:
       "Paginated non-archived wells and projects, ordered by well name and ID.",
