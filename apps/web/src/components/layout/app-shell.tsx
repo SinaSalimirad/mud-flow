@@ -18,7 +18,6 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const futureModules = [
-  { label: "Projects", icon: FolderOpen },
   { label: "Daily mud reports", icon: FileText },
   { label: "Drill string & BHA", icon: Layers },
   { label: "Pumps", icon: Waves },
@@ -71,10 +70,21 @@ export function AppShell() {
             Workspace
           </p>
           <Link
+            to="/projects"
+            className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}
+            activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground" }}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <FolderOpen />
+            Projects
+          </Link>
+          <Link
             to="/"
+            activeOptions={{ exact: true }}
+            activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground" }}
             className={cn(
               buttonVariants({ variant: "ghost" }),
-              "w-full justify-start bg-sidebar-accent text-sidebar-accent-foreground",
+              "w-full justify-start",
             )}
             onClick={() => setSidebarOpen(false)}
           >
@@ -111,7 +121,7 @@ export function AppShell() {
           >
             <PanelLeft />
           </Button>
-          <span className="text-sm font-medium">Well engineering</span>
+          <span className="text-sm font-medium">Engineering workspace</span>
           <span className="ml-auto text-xs text-muted-foreground">
             Development workspace
           </span>

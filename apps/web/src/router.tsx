@@ -7,6 +7,8 @@ import {
 } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
 import { buttonVariants } from "@/components/ui/button";
+import { ProjectDetails } from "@/features/projects/project-details";
+import { ProjectsPage } from "@/features/projects/projects-page";
 import {
   WellboreWorkspace,
   type WorkspaceTab,
@@ -54,6 +56,19 @@ const homeRoute = createRoute({
   path: "/",
   component: WellPicker,
 });
+const projectsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/projects",
+  component: ProjectsPage,
+});
+const projectRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/projects/$projectId",
+  component: function ProjectRoute() {
+    const { projectId } = projectRoute.useParams();
+    return <ProjectDetails projectId={projectId} />;
+  },
+});
 const actualRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/wellbore/geometry",
@@ -73,6 +88,8 @@ const surveyRoute = createRoute({
 export const router = createRouter({
   routeTree: rootRoute.addChildren([
     homeRoute,
+    projectsRoute,
+    projectRoute,
     actualRoute,
     programRoute,
     surveyRoute,
