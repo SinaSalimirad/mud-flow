@@ -1,6 +1,18 @@
-import { eq } from "drizzle-orm";
+import { and, asc, eq, isNull } from "drizzle-orm";
+import type { WellListQuery } from "validation";
 import { type DB, db, type Transaction } from "../../db";
-import { wells } from "../../db/schema";
+import { projects, wells } from "../../db/schema";
+
+export async function findPage({ page, page_size }: WellListQuery) {
+  return db
+    .select({ id: wells.id, name: wells.name, project_name: projects.name })
+    .from(wells)
+    .innerJoin(projects, eq(wells.project_id, projects.id))
+    .where(and(isNull(wells.archived_at), isNull(projects.archived_at)))
+    .orderBy(asc(wells.name), asc(wells.id))
+    .limit(page_size + 1)
+    .offset((page - 1) * page_size);
+}
 
 /** Parent lookup deliberately selects only the identity needed by dependent resources. */
 export async function findById(

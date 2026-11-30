@@ -18,8 +18,8 @@ const operation = z.object({
   parameters: z.array(
     z.object({
       name: z.string(),
-      in: z.literal("path"),
-      required: z.literal(true),
+      in: z.enum(["path", "query"]),
+      required: z.boolean(),
       schema: jsonSchema,
     }),
   ),
@@ -104,11 +104,28 @@ describe("generated Wellbore OpenAPI document", () => {
     expect(document.components?.securitySchemes).toBeUndefined();
   });
 
-  it("documents exactly fifteen operations with unique, descriptive operation IDs", () => {
-    expect(Object.keys(document.paths)).toHaveLength(6);
+  it("documents the well list and fifteen wellbore operations with unique operation IDs", () => {
+    expect(Object.keys(document.paths)).toHaveLength(7);
     const operations = Object.values(document.paths).flatMap(Object.values);
-    expect(operations).toHaveLength(15);
-    expect(new Set(operations.map((entry) => entry.operationId)).size).toBe(15);
+    expect(operations).toHaveLength(16);
+    expect(new Set(operations.map((entry) => entry.operationId)).size).toBe(16);
+  });
+
+  it("documents well selection with optional pagination query parameters", () => {
+    const listing = document.paths["/api/v1/wells"]?.get;
+    expect(listing?.operationId).toBe("listWells");
+    expect(
+      listing?.parameters.map((parameter) => parameter.name).sort(),
+    ).toEqual(["page", "page_size"]);
+    for (const parameter of listing?.parameters ?? []) {
+      expect(parameter.in).toBe("query");
+      expect(parameter.required).toBe(false);
+    }
+    const response = objectSchema.parse(
+      listing?.responses["200"]?.content?.["application/json"]?.schema,
+    );
+    expect(response.properties.data?.type).toBe("array");
+    expect(response.properties.meta?.type).toBe("object");
   });
 
   for (const resource of resources) {
@@ -140,8 +157,11 @@ describe("generated Wellbore OpenAPI document", () => {
         expect(operation?.responses[success]).toBeDefined();
         for (const code of ["400", "404", "422", "500"])
           expect(operation?.responses[code]).toBeDefined();
-        for (const parameter of operation?.parameters ?? [])
+        for (const parameter of operation?.parameters ?? []) {
+          expect(parameter.in).toBe("path");
+          expect(parameter.required).toBe(true);
           expect(parameter.schema.format).toBe("uuid");
+        }
       }
       expect(collection?.get?.parameters.map((entry) => entry.name)).toEqual([
         "wellId",

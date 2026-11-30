@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "bun --bun drizzle-kit generate",
     "db:migrate": "bun src/db/migrate.ts",
+    "db:seed": "bun src/db/seed.ts",
     "test:unit": "bun scripts/test.ts unit",
     "test:integration": "bun scripts/test.ts integration",
     "test:e2e": "bun scripts/test.ts e2e",
