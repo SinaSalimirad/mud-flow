@@ -1,4 +1,4 @@
-import { Link, Outlet } from "@tanstack/react-router";
+import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   Compass,
   Database,
@@ -15,6 +15,7 @@ import {
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { WellSelector } from "@/features/wells/well-selector";
 import { cn } from "@/lib/utils";
 
 const futureModules = [
@@ -36,6 +37,7 @@ function initialDark() {
 }
 
 export function AppShell() {
+  const inWellbore = useRouterState({ select: (state) => state.location.pathname.startsWith("/wellbore/") });
   const [dark, setDark] = useState(initialDark);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEffect(() => {
@@ -79,12 +81,20 @@ export function AppShell() {
             Projects
           </Link>
           <Link
-            to="/"
-            activeOptions={{ exact: true }}
+            to="/wells"
+            className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}
             activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground" }}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Layers />
+            Wells
+          </Link>
+          <Link
+            to="/wellbore/geometry"
             className={cn(
               buttonVariants({ variant: "ghost" }),
               "w-full justify-start",
+              inWellbore && "bg-sidebar-accent text-sidebar-accent-foreground",
             )}
             onClick={() => setSidebarOpen(false)}
           >
@@ -121,10 +131,10 @@ export function AppShell() {
           >
             <PanelLeft />
           </Button>
-          <span className="text-sm font-medium">Engineering workspace</span>
-          <span className="ml-auto text-xs text-muted-foreground">
-            Development workspace
-          </span>
+          <span className="hidden text-sm font-medium sm:inline">Engineering workspace</span>
+          <div className="ml-auto min-w-0">
+            <WellSelector />
+          </div>
           <Button
             variant="ghost"
             size="icon"

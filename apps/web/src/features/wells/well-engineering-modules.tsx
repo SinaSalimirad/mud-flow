@@ -1,0 +1,45 @@
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowUpRight, Compass, Database, Droplets, FileText, Layers, Lock, Waves } from "lucide-react";
+import type { WellSummary } from "validation";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { useSelectedWell } from "./selected-well";
+
+const futureModules = [
+  { name: "Drill String & BHA", description: "Assembly configuration", icon: Layers },
+  { name: "Pumps", description: "Pump specifications", icon: Waves },
+  { name: "Solids Control", description: "Surface equipment", icon: Database },
+  { name: "Mud Pits", description: "Surface volumes", icon: Droplets },
+  { name: "Daily Mud Reports", description: "Operational reporting", icon: FileText },
+];
+
+export function WellEngineeringModules({ well, unavailable }: { well: WellSummary; unavailable: boolean }) {
+  const { selectWell } = useSelectedWell();
+  const navigate = useNavigate();
+
+  function openWorkspace() {
+    selectWell(well);
+    void navigate({ to: "/wellbore/geometry" });
+  }
+
+  return (
+    <section aria-labelledby="engineering-heading" className="space-y-3">
+      <h2 id="engineering-heading" className="font-semibold">Engineering workspace</h2>
+      {unavailable && <p className="text-sm text-muted-foreground">Restore the well and its project before opening an active engineering workspace.</p>}
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <Card className="space-y-3 p-4">
+          <Compass className="size-6 text-primary" />
+          <div><h3 className="font-medium">Wellbore</h3><p className="text-sm text-muted-foreground">Geometry, planned sections and survey.</p></div>
+          <Button variant="outline" disabled={unavailable} onClick={openWorkspace}>Open workspace <ArrowUpRight /></Button>
+        </Card>
+        {futureModules.map(({ name, description, icon: Icon }) => (
+          <Card key={name} className="space-y-3 p-4">
+            <div className="flex items-center justify-between"><Icon className="size-6 text-muted-foreground" /><Lock className="size-4 text-muted-foreground" /></div>
+            <div><h3 className="font-medium">{name}</h3><p className="text-sm text-muted-foreground">{description}</p></div>
+            <p className="text-xs text-muted-foreground">Coming later</p>
+          </Card>
+        ))}
+      </div>
+    </section>
+  );
+}

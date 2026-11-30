@@ -138,11 +138,11 @@ export function WellboreWorkspace({
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
       >
-        <Link to="/" className="hover:text-foreground">
+        <Link to="/wells" className="hover:text-foreground">
           Wells
         </Link>
         <ChevronRight className="size-3" />
-        <span>{wellName}</span>
+        <Link to="/wells/$wellId" params={{ wellId }} className="hover:text-foreground">{wellName}</Link>
         <ChevronRight className="size-3" />
         <span className="text-foreground">Wellbore</span>
       </nav>

@@ -4,6 +4,8 @@ import { Archive, ArchiveRestore } from "lucide-react";
 import { toast } from "sonner";
 import type { Project } from "validation";
 import { Button } from "@/components/ui/button";
+import { useSelectedWell } from "@/features/wells/selected-well";
+import { wellKeys } from "@/features/wells/wells.api";
 import { projectApi, projectKeys } from "./projects.api";
 
 export function ProjectLifecycleDialog({
@@ -16,16 +18,19 @@ export function ProjectLifecycleDialog({
   const restoring = project.archived_at !== null;
   const action = restoring ? "Restore" : "Archive";
   const client = useQueryClient();
+  const { well, selectedProjectId, clearWell } = useSelectedWell();
   const mutation = useMutation({
     mutationFn: () =>
       restoring
         ? projectApi.restore(project.id)
         : projectApi.archive(project.id),
     onSuccess: async (record) => {
+      await client.cancelQueries({ queryKey: projectKeys.detail(record.id), exact: true });
       client.setQueryData(projectKeys.detail(record.id), record);
+      if (record.archived_at !== null && selectedProjectId === record.id && well) clearWell(well.id);
       await Promise.all([
         client.invalidateQueries({ queryKey: projectKeys.all }),
-        client.invalidateQueries({ queryKey: ["wells"] }),
+        client.invalidateQueries({ queryKey: wellKeys.all }),
       ]);
       toast.success(restoring ? "Project restored." : "Project archived.");
       onClose();

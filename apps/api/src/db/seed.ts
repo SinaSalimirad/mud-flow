@@ -1,4 +1,4 @@
-import { wellCreateSchema } from "validation";
+import { projectCreateSchema, wellCreateSchema } from "validation";
 import { env } from "../config/env";
 import { closeDb, db } from "./index";
 import {
@@ -10,6 +10,7 @@ import {
 } from "./schema";
 import {
   demoIntervals,
+  demoManagementProjects,
   demoOrganizationId,
   demoProgram,
   demoProjectId,
@@ -73,6 +74,40 @@ async function seedWellbore() {
   });
 }
 
+async function seedManagement() {
+  return db.transaction(async (tx) => {
+    let projectCount = 0;
+    let wellCount = 0;
+    for (const fixture of demoManagementProjects) {
+      const created = await tx
+        .insert(projects)
+        .values({
+          ...projectCreateSchema.parse(fixture.input),
+          id: fixture.id,
+          status: fixture.status,
+          archived_at: fixture.archivedAt ? new Date(fixture.archivedAt) : null,
+        })
+        .onConflictDoNothing({ target: projects.id })
+        .returning({ id: projects.id });
+
+      // A previously seeded project is never reset, restored, or repopulated.
+      if (created.length === 0) continue;
+
+      await tx.insert(wells).values(
+        fixture.wells.map((well) => ({
+          ...wellCreateSchema.parse(well.input),
+          id: well.id,
+          status: well.status,
+          archived_at: well.archivedAt ? new Date(well.archivedAt) : null,
+        })),
+      );
+      projectCount += 1;
+      wellCount += fixture.wells.length;
+    }
+    return { projectCount, wellCount };
+  });
+}
+
 try {
   if (env.NODE_ENV !== "development") {
     throw new Error("Dummy data can only be seeded in development.");
@@ -83,8 +118,12 @@ try {
       ? "Created DEMO-01: 6 intervals, 6 planned sections, 16 survey stations."
       : "Demo project already exists; existing data was preserved.",
   );
+  const management = await seedManagement();
+  console.log(
+    `Created ${management.projectCount} management projects and ${management.wellCount} wells; existing records were preserved.`,
+  );
   console.log(`Well ID: ${demoWellId}`);
-  console.log(`Open ${env.WEB_ORIGIN} and select DEMO-01.`);
+  console.log(`Open ${env.WEB_ORIGIN} and select DEMO-01 for geometry, or open /wells and /projects for management.`);
 } catch (error) {
   console.error("Seed failed", error);
   process.exitCode = 1;
