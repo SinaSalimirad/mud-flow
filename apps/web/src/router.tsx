@@ -9,6 +9,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DrillStringPage } from "@/features/drill-string/drill-string-page";
 import { ProjectDetails } from "@/features/projects/project-details";
+import { HydraulicsPage } from "@/features/hydraulics/hydraulics-page";
 import { InventoryPage } from "@/features/inventory/inventory-page";
 import { MudPropertyPage } from "@/features/mud-properties/mud-property-page";
 import { MudPitPage } from "@/features/mud-pits/mud-pit-page";
@@ -208,6 +209,24 @@ const historicalInventoryRoute = createRoute({
     return <InventoryPage key={wellId} wellId={wellId} />;
   },
 });
+const hydraulicsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/hydraulics",
+  component: function ActiveHydraulicsRoute() {
+    const { well, status, error, retry } = useSelectedWell();
+    if (status === "checking") return <p role="status" className="p-6 text-sm text-muted-foreground">Verifying selected well…</p>;
+    if (well) return <HydraulicsPage key={well.id} wellId={well.id} />;
+    return <div className="space-y-3 p-6"><h1 className="font-semibold">Select a well</h1><p className="text-sm text-muted-foreground">Choose an available well in the header or open a well from the directory.</p>{error && <><p role="alert" className="text-sm text-destructive">{error.message}</p><Button variant="outline" onClick={retry}>Retry verification</Button></>}<Link to="/wells" className={buttonVariants({ variant: "outline" })}>Well directory</Link></div>;
+  },
+});
+const historicalHydraulicsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/wells/$wellId/hydraulics",
+  component: function WellHydraulicsRoute() {
+    const { wellId } = historicalHydraulicsRoute.useParams();
+    return <HydraulicsPage key={wellId} wellId={wellId} />;
+  },
+});
 const actualRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/wellbore/geometry",
@@ -243,6 +262,8 @@ export const router = createRouter({
     historicalMudPropertiesRoute,
     inventoryRoute,
     historicalInventoryRoute,
+    hydraulicsRoute,
+    historicalHydraulicsRoute,
     actualRoute,
     programRoute,
     surveyRoute,
