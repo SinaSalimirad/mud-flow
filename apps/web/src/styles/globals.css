@@ -1,4 +1,4 @@
-/* MudFlow — Graphite & Teal v1.0. Existing design-system color tokens, unchanged. */
+/* shadcn/ui default Neutral theme. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/inter";
@@ -7,7 +7,8 @@
 
 @theme inline {
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -40,16 +41,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
-  --color-danger: var(--danger);
-  --color-danger-foreground: var(--danger-foreground);
-  --color-info: var(--info);
-  --color-info-foreground: var(--info-foreground);
-  --color-neutral-status: var(--neutral-status);
-  --color-neutral-status-foreground: var(--neutral-status-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -61,100 +52,84 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.375rem;
-  --background: oklch(0.985104 0 0);
-  --foreground: oklch(0.204627 0 0);
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.204627 0 0);
+  --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.204627 0 0);
-  --primary: oklch(0.510938 0.086055 186.3914);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.955140 0 0);
-  --secondary-foreground: oklch(0.268618 0 0);
-  --muted: oklch(0.970151 0 0);
-  --muted-foreground: oklch(0.517303 0 0);
-  --accent: oklch(0.952651 0.049796 180.8012);
-  --accent-foreground: oklch(0.436968 0.070524 188.2164);
-  --destructive: oklch(0.505420 0.190493 27.5181);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.921906 0 0);
-  --input: oklch(0.626754 0 0);
-  --ring: oklch(0.510938 0.086055 186.3914);
-  --chart-1: oklch(0.510938 0.086055 186.3914);
-  --chart-2: oklch(0.541337 0.246586 293.0090);
-  --chart-3: oklch(0.555283 0.145505 48.9975);
-  --chart-4: oklch(0.524595 0.198952 3.9582);
-  --chart-5: oklch(0.438605 0 0);
-  --sidebar: oklch(0.970151 0 0);
-  --sidebar-foreground: oklch(0.268618 0 0);
-  --sidebar-primary: oklch(0.510938 0.086055 186.3914);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.952651 0.049796 180.8012);
-  --sidebar-accent-foreground: oklch(0.436968 0.070524 188.2164);
-  --sidebar-border: oklch(0.921906 0 0);
-  --sidebar-ring: oklch(0.510938 0.086055 186.3914);
-  --success: oklch(0.962413 0.043378 156.7426);
-  --success-foreground: oklch(0.447925 0.108321 151.3277);
-  --warning: oklch(0.961896 0.058027 95.6174);
-  --warning-foreground: oklch(0.473189 0.124699 46.2007);
-  --danger: oklch(0.935641 0.030896 17.7172);
-  --danger-foreground: oklch(0.443687 0.161321 26.8994);
-  --info: oklch(0.943348 0.028406 294.5878);
-  --info-foreground: oklch(0.431985 0.210587 292.7591);
-  --neutral-status: oklch(0.921906 0 0);
-  --neutral-status-foreground: oklch(0.371495 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.204627 0 0);
-  --foreground: oklch(0.985104 0 0);
-  --card: oklch(0.243535 0 0);
-  --card-foreground: oklch(0.985104 0 0);
-  --popover: oklch(0.268618 0 0);
-  --popover-foreground: oklch(0.985104 0 0);
-  --primary: oklch(0.784520 0.132529 181.9120);
-  --primary-foreground: oklch(0.204627 0 0);
-  --secondary: oklch(0.309186 0 0);
-  --secondary-foreground: oklch(0.985104 0 0);
-  --muted: oklch(0.268618 0 0);
-  --muted-foreground: oklch(0.715474 0 0);
-  --accent: oklch(0.320363 0.042434 183.2722);
-  --accent-foreground: oklch(0.909956 0.092695 180.4256);
-  --destructive: oklch(0.807690 0.103486 19.5706);
-  --destructive-foreground: oklch(0.257518 0.088559 26.0418);
-  --border: oklch(0.332890 0 0);
-  --input: oklch(0.569262 0 0);
-  --ring: oklch(0.784520 0.132529 181.9120);
-  --chart-1: oklch(0.784520 0.132529 181.9120);
-  --chart-2: oklch(0.811162 0.101287 293.5712);
-  --chart-3: oklch(0.836861 0.164422 84.4286);
-  --chart-4: oklch(0.725266 0.175227 349.7607);
-  --chart-5: oklch(0.715474 0 0);
-  --sidebar: oklch(0.243535 0 0);
-  --sidebar-foreground: oklch(0.985104 0 0);
-  --sidebar-primary: oklch(0.784520 0.132529 181.9120);
-  --sidebar-primary-foreground: oklch(0.204627 0 0);
-  --sidebar-accent: oklch(0.320363 0.042434 183.2722);
-  --sidebar-accent-foreground: oklch(0.909956 0.092695 180.4256);
-  --sidebar-border: oklch(0.332890 0 0);
-  --sidebar-ring: oklch(0.784520 0.132529 181.9120);
-  --success: oklch(0.304181 0.046697 158.5983);
-  --success-foreground: oklch(0.871163 0.136267 154.4491);
-  --warning: oklch(0.310017 0.045379 55.5046);
-  --warning-foreground: oklch(0.878967 0.153420 91.6054);
-  --danger: oklch(0.282918 0.066603 22.2629);
-  --danger-foreground: oklch(0.807690 0.103486 19.5706);
-  --info: oklch(0.299186 0.068158 297.9382);
-  --info-foreground: oklch(0.894268 0.054882 293.2829);
-  --neutral-status: oklch(0.309186 0 0);
-  --neutral-status-foreground: oklch(0.869944 0 0);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
-  * { @apply border-border; }
-  html { @apply font-sans; }
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+  }
   body {
     @apply bg-background text-foreground antialiased;
     min-width: 0;
@@ -164,12 +139,17 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
-  ::selection { background-color: var(--accent); color: var(--accent-foreground); }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   @layer base {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;

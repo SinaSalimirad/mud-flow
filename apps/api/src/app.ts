@@ -6,6 +6,7 @@ import { httpErrorHandler } from "./lib/errors/http-error-handler";
 import { geometryIntervalsController } from "./modules/wellbore/geometry/wellbore-geometry-interval.controller";
 import { geometryProgramSectionsController } from "./modules/wellbore/geometry/wellbore-geometry-program-section.controller";
 import { surveyStationsController } from "./modules/wellbore/trajectory/wellbore-survey-station.controller";
+import { wellsController } from "./modules/wells/well.controller";
 
 // App is built separately from the server start so tests can call it without opening a port.
 export const app = new Elysia()
@@ -15,6 +16,7 @@ export const app = new Elysia()
   .use(apiDocumentation)
   .group("/api/v1", (api) =>
     api
+      .use(wellsController)
       .use(geometryIntervalsController)
       .use(geometryProgramSectionsController)
       .use(surveyStationsController),

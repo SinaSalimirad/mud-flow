@@ -7,6 +7,7 @@
   ],
   "scripts": {
     "dev": "bun --parallel --filter './apps/*' dev",
+    "db:seed": "bun run --cwd apps/api db:seed",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "bun run --filter '*' typecheck",

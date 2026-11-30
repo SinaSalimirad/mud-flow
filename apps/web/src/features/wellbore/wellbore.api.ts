@@ -6,8 +6,10 @@ import {
   type WellboreGeometryProgramSectionUpdate,
   type WellboreSurveyStationCreate,
   type WellboreSurveyStationUpdate,
+  wellboreGeometryIntervalCreateSchema,
   wellboreGeometryIntervalListSchema,
   wellboreGeometryIntervalSelectSchema,
+  wellboreGeometryProgramSectionCreateSchema,
   wellboreGeometryProgramSectionListSchema,
   wellboreGeometryProgramSectionSelectSchema,
   wellboreSurveyStationListSchema,
@@ -17,7 +19,8 @@ import { checkResponse, getApi, readResponse } from "@/lib/api-client";
 
 export const wellboreKeys = {
   intervals: (wellId: string) => ["wellbore", wellId, "intervals"] as const,
-  program: (wellId: string) => ["wellbore", wellId, "program-sections"] as const,
+  program: (wellId: string) =>
+    ["wellbore", wellId, "program-sections"] as const,
   survey: (wellId: string) => ["wellbore", wellId, "survey-stations"] as const,
 };
 
@@ -32,34 +35,104 @@ function stations(wellId: string) {
 }
 
 export const intervalApi = {
-  list: (wellId: string) => queryOptions({
-    queryKey: wellboreKeys.intervals(wellId),
-    queryFn: async () => readResponse(await intervals(wellId).get(), wellboreGeometryIntervalListSchema),
-  }),
-  get: async (wellId: string, intervalId: string) => readResponse(await intervals(wellId)({ intervalId }).get(), wellboreGeometryIntervalSelectSchema),
-  create: async (wellId: string, body: WellboreGeometryIntervalCreate) => readResponse(await intervals(wellId).post(body), wellboreGeometryIntervalSelectSchema),
-  update: async (wellId: string, intervalId: string, body: WellboreGeometryIntervalUpdate) => readResponse(await intervals(wellId)({ intervalId }).patch(body), wellboreGeometryIntervalSelectSchema),
-  remove: async (wellId: string, intervalId: string) => checkResponse(await intervals(wellId)({ intervalId }).delete()),
+  list: (wellId: string) =>
+    queryOptions({
+      queryKey: wellboreKeys.intervals(wellId),
+      queryFn: async () =>
+        readResponse(
+          await intervals(wellId).get(),
+          wellboreGeometryIntervalListSchema,
+        ),
+    }),
+  get: async (wellId: string, intervalId: string) =>
+    readResponse(
+      await intervals(wellId)({ intervalId }).get(),
+      wellboreGeometryIntervalSelectSchema,
+    ),
+  create: async (wellId: string, body: WellboreGeometryIntervalCreate) =>
+    readResponse(
+      await intervals(wellId).post(
+        wellboreGeometryIntervalCreateSchema.parse(body),
+      ),
+      wellboreGeometryIntervalSelectSchema,
+    ),
+  update: async (
+    wellId: string,
+    intervalId: string,
+    body: WellboreGeometryIntervalUpdate,
+  ) =>
+    readResponse(
+      await intervals(wellId)({ intervalId }).patch(body),
+      wellboreGeometryIntervalSelectSchema,
+    ),
+  remove: async (wellId: string, intervalId: string) =>
+    checkResponse(await intervals(wellId)({ intervalId }).delete()),
 };
 
 export const programApi = {
-  list: (wellId: string) => queryOptions({
-    queryKey: wellboreKeys.program(wellId),
-    queryFn: async () => readResponse(await program(wellId).get(), wellboreGeometryProgramSectionListSchema),
-  }),
-  get: async (wellId: string, sectionId: string) => readResponse(await program(wellId)({ sectionId }).get(), wellboreGeometryProgramSectionSelectSchema),
-  create: async (wellId: string, body: WellboreGeometryProgramSectionCreate) => readResponse(await program(wellId).post(body), wellboreGeometryProgramSectionSelectSchema),
-  update: async (wellId: string, sectionId: string, body: WellboreGeometryProgramSectionUpdate) => readResponse(await program(wellId)({ sectionId }).patch(body), wellboreGeometryProgramSectionSelectSchema),
-  remove: async (wellId: string, sectionId: string) => checkResponse(await program(wellId)({ sectionId }).delete()),
+  list: (wellId: string) =>
+    queryOptions({
+      queryKey: wellboreKeys.program(wellId),
+      queryFn: async () =>
+        readResponse(
+          await program(wellId).get(),
+          wellboreGeometryProgramSectionListSchema,
+        ),
+    }),
+  get: async (wellId: string, sectionId: string) =>
+    readResponse(
+      await program(wellId)({ sectionId }).get(),
+      wellboreGeometryProgramSectionSelectSchema,
+    ),
+  create: async (wellId: string, body: WellboreGeometryProgramSectionCreate) =>
+    readResponse(
+      await program(wellId).post(
+        wellboreGeometryProgramSectionCreateSchema.parse(body),
+      ),
+      wellboreGeometryProgramSectionSelectSchema,
+    ),
+  update: async (
+    wellId: string,
+    sectionId: string,
+    body: WellboreGeometryProgramSectionUpdate,
+  ) =>
+    readResponse(
+      await program(wellId)({ sectionId }).patch(body),
+      wellboreGeometryProgramSectionSelectSchema,
+    ),
+  remove: async (wellId: string, sectionId: string) =>
+    checkResponse(await program(wellId)({ sectionId }).delete()),
 };
 
 export const surveyApi = {
-  list: (wellId: string) => queryOptions({
-    queryKey: wellboreKeys.survey(wellId),
-    queryFn: async () => readResponse(await stations(wellId).get(), wellboreSurveyStationListSchema),
-  }),
-  get: async (wellId: string, stationId: string) => readResponse(await stations(wellId)({ stationId }).get(), wellboreSurveyStationSelectSchema),
-  create: async (wellId: string, body: WellboreSurveyStationCreate) => readResponse(await stations(wellId).post(body), wellboreSurveyStationSelectSchema),
-  update: async (wellId: string, stationId: string, body: WellboreSurveyStationUpdate) => readResponse(await stations(wellId)({ stationId }).patch(body), wellboreSurveyStationSelectSchema),
-  remove: async (wellId: string, stationId: string) => checkResponse(await stations(wellId)({ stationId }).delete()),
+  list: (wellId: string) =>
+    queryOptions({
+      queryKey: wellboreKeys.survey(wellId),
+      queryFn: async () =>
+        readResponse(
+          await stations(wellId).get(),
+          wellboreSurveyStationListSchema,
+        ),
+    }),
+  get: async (wellId: string, stationId: string) =>
+    readResponse(
+      await stations(wellId)({ stationId }).get(),
+      wellboreSurveyStationSelectSchema,
+    ),
+  create: async (wellId: string, body: WellboreSurveyStationCreate) =>
+    readResponse(
+      await stations(wellId).post(body),
+      wellboreSurveyStationSelectSchema,
+    ),
+  update: async (
+    wellId: string,
+    stationId: string,
+    body: WellboreSurveyStationUpdate,
+  ) =>
+    readResponse(
+      await stations(wellId)({ stationId }).patch(body),
+      wellboreSurveyStationSelectSchema,
+    ),
+  remove: async (wellId: string, stationId: string) =>
+    checkResponse(await stations(wellId)({ stationId }).delete()),
 };

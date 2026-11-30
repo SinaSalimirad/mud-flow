@@ -93,7 +93,7 @@ export function ResourceEditor<T>(props: EditorProps<T>) {
             }}
           </form.Field>
           {generalIssues.map((issue, index) => <p key={`${index}-${issue.message}`} role="alert" className="text-sm text-destructive">{issue.message}</p>)}
-          {mutation.error && <div role="alert" className="rounded-md border border-destructive/50 bg-danger p-3 text-sm text-danger-foreground">{mutation.error.message}</div>}
+          {mutation.error && <div role="alert" className="rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">{mutation.error.message}</div>}
         </div>
         <footer className="flex justify-end gap-2 border-t p-4">
           <Button variant="outline" disabled={mutation.isPending} onClick={props.onClose}>Cancel</Button>

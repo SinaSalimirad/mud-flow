@@ -24,20 +24,48 @@ bun run --cwd apps/api dev
 bun run --cwd apps/web dev
 ```
 
-Open http://localhost:4000 and enter an existing well UUID. There is no Well/Project list or creation endpoint in the current backend. Use a development well already present in PostgreSQL; do not use production data. Routes are also directly navigable:
+Open http://localhost:4000 and click a well name. The picker loads non-archived
+wells and their project names from the paginated `GET /api/v1/wells` endpoint.
 
-- `/wells/$wellId/geometry`
-- `/wells/$wellId/geometry/program`
-- `/wells/$wellId/survey`
+Workspace routes do not contain well identifiers:
 
-## Behavior
+- `/wellbore/geometry`
+- `/wellbore/program`
+- `/wellbore/survey`
+
+The selected well is kept in React state and session storage for the current tab.
+Refresh preserves it; opening a workspace without a selection redirects to the well list.
+A copied workspace URL does not identify a specific well. Database UUIDs remain internal
+to API requests. Existing UUID-based browser URLs are no longer supported.
+
+## Demo well data
+
+With a development PostgreSQL database configured in `apps/api/.env`, run from the repository root:
+
+```sh
+bun run --cwd apps/api db:migrate
+bun run db:seed
+bun run dev
+```
+
+Open http://localhost:4000 and click **DEMO-01**.
+The seed creates DEMO-01 with 6 actual intervals (conductor, casing, liner and open hole),
+6 planned sections and 16 survey stations. Actual depth is 4,200 m and planned depth is
+4,500 m; the survey builds from vertical to 65 degrees. All values are illustrative.
+Use the workspace tabs to explore the program and survey previews.
+
+The seed only runs with `NODE_ENV=development` (the default). It inserts the demo in one
+transaction and skips it if the demo project already exists, preserving any edits or
+deletions you make. It does not reset or repair an existing demo or modify other projects.
+
+## Workspace behavior
 
 - All three resources support live create, list, detail, partial update and confirmed deletion.
 - Forms use the shared full-record Zod schemas, preserve nullable values and send only changed fields in PATCH. An open-hole transition requires explicit clearing of incompatible tubular properties.
 - Queries are keyed by well and resource; mutations invalidate the relevant collection. No optimistic mutation of engineering records is performed.
 - The UI includes search and display pagination over the complete API collection. Server-side pagination is deferred; this is not a replacement for it.
 - The resizable desktop preview shows stored physical intervals or planned termination depths and inclination versus MD, not calculated volumes or a spatial trajectory. North reference, tie-in and engineering calculations remain outside scope.
-- `globals.css` reproduces the existing Graphite & Teal v1.0 OKLCH token values, with imports adapted for this web workspace. No new palette is introduced. Use semantic CSS classes for future work. Radix-based UI primitives are implemented locally; running the shadcn CLI may overwrite theme or component files, so review generated diffs.
+- `globals.css` uses the default shadcn/ui Neutral color tokens for light and dark modes. Use semantic CSS classes for future work. Radix-based UI primitives are implemented locally; running the shadcn CLI may overwrite theme or component files, so review generated diffs.
 
 ## Verification checklist
 

@@ -1,4 +1,5 @@
 export * from "./project.schema";
+export * from "./well.validation";
 export * from "./wellbore.validation";
 export * from "./wellbore-geometry-interval.validation";
 export * from "./wellbore-geometry-program-section.validation";
