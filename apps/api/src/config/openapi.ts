@@ -18,7 +18,8 @@ export const apiDocumentation = openapi({
     tags: [
       {
         name: "Projects",
-        description: "Project management in controlled development environments.",
+        description:
+          "Project creation, discovery, partial updates, and idempotent archive/restore in controlled development environments. Organization identity and ownership are not verified.",
       },
       {
         name: "Wellbore Geometry",
