@@ -1,10 +1,8 @@
-import { wellboreWellParamsSchema } from "validation";
+import { wellParamsSchema } from "validation";
 import { z } from "zod";
 
 // HTTP paths use camelCase identifiers while persisted fields and request bodies stay snake_case.
-export const wellboreWellHttpParamsSchema = z.strictObject({
-  wellId: wellboreWellParamsSchema.shape.well_id,
-});
+export const wellboreWellHttpParamsSchema = wellParamsSchema;
 
 export const wellboreHttpErrorSchema = z.strictObject({
   code: z.string(),

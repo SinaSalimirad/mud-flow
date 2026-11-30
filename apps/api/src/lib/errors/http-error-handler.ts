@@ -14,8 +14,10 @@ function domainStatus(code: string) {
     case "RESOURCE_IN_USE":
     case "PROJECT_ARCHIVED":
     case "WELL_ARCHIVED":
+    case "DUPLICATE_WELL_NAME":
       return 409;
     case "INVALID_PROJECT":
+    case "INVALID_WELL":
     case "INVALID_GEOMETRY_INTERVAL":
     case "INVALID_GEOMETRY_PROGRAM_SECTION":
     case "INVALID_SURVEY_STATION":

@@ -17,6 +17,11 @@ export const apiDocumentation = openapi({
     },
     tags: [
       {
+        name: "Wells",
+        description:
+          "Well selection, historical management, and lifecycle operations. Project relationships are data-integrity safeguards, not authorization. Historical water-depth units remain unresolved.",
+      },
+      {
         name: "Projects",
         description:
           "Project creation, discovery, partial updates, and idempotent archive/restore in controlled development environments. Organization identity and ownership are not verified.",

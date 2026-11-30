@@ -1,3 +1,4 @@
+import { wellCreateSchema } from "validation";
 import { env } from "../config/env";
 import { closeDb, db } from "./index";
 import {
@@ -34,6 +35,13 @@ async function seedWellbore() {
       .returning({ id: projects.id });
     if (created.length === 0) return false;
 
+    const spudDate = wellCreateSchema.shape.spud_date.safeParse(
+      process.env.DEMO_SPUD_DATE,
+    );
+    if (!spudDate.success)
+      throw new Error(
+        "Set DEMO_SPUD_DATE to an explicit YYYY-MM-DD date before creating the demo well.",
+      );
     await tx.insert(wells).values({
       id: demoWellId,
       project_id: demoProjectId,
@@ -43,6 +51,7 @@ async function seedWellbore() {
       status: "ongoing",
       rig_name: "Demo Rig 01",
       rig_type: "onshore",
+      spud_date: spudDate.data,
     });
     await tx
       .insert(wellboreGeometryIntervals)
