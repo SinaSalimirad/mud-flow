@@ -6,3 +6,4 @@ export * from "./wellbore-geometry-program-section.validation";
 export * from "./wellbore-survey-station.validation";
 export * from "./drill-string.validation";
 export * from "./drill-string-calculations.validation";
+export * from "./pump.validation";
