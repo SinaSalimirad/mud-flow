@@ -12,6 +12,8 @@ function domainStatus(code: string) {
     case "DUPLICATE_PLANNED_SECTION_DEPTH":
     case "DUPLICATE_SURVEY_STATION":
     case "RESOURCE_IN_USE":
+    case "PROJECT_ARCHIVED":
+    case "WELL_ARCHIVED":
       return 409;
     case "INVALID_PROJECT":
     case "INVALID_GEOMETRY_INTERVAL":

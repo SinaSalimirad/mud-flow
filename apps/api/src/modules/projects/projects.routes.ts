@@ -14,6 +14,7 @@ const errorSchema = z.strictObject({ code: z.string(), message: z.string() });
 const errorResponses = {
   400: errorSchema,
   404: errorSchema,
+  409: errorSchema,
   422: errorSchema,
   500: errorSchema,
 };

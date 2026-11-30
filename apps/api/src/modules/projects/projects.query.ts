@@ -81,6 +81,20 @@ export async function findByIdForUpdate(
   return record;
 }
 
+/** Shared lifecycle lock conflicts with archive updates while allowing independent child writes. */
+export async function findByIdForShare(
+  id: string,
+  executor: Transaction,
+): Promise<ProjectRecord | undefined> {
+  const [record] = await executor
+    .select()
+    .from(projects)
+    .where(eq(projects.id, id))
+    .limit(1)
+    .for("share");
+  return record;
+}
+
 export async function create(
   data: ProjectCreate,
   executor: DB | Transaction = db,
@@ -122,8 +136,7 @@ export async function update(
   return record;
 }
 
-// Before exposing lifecycle endpoints, services must coordinate parent-state checks and locks
-// across Project, Well, and Wellbore writes; a Project row lock alone does not guard dependents.
+// Services lock Project first; dependent writes hold shared Project and Well locks until commit.
 export async function archive(
   id: string,
   archivedAt: Date,
