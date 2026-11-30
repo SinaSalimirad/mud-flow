@@ -6,7 +6,7 @@ import {
 import { type DB, db, type Transaction } from "../../../db";
 import { DomainError } from "../../../lib/errors/domain-error";
 import { mapWellboreDatabaseError } from "../wellbore.errors";
-import { requireWell } from "../wellbore.service-helpers";
+import { requireWell, requireWritableWell } from "../wellbore.service-helpers";
 import * as queries from "./wellbore-survey-station.query";
 
 /** Well-scoped business operations only. Authentication and authorization are intentionally absent. */
@@ -32,15 +32,17 @@ export async function findById(
   );
 }
 
-/** The caller has already applied CreateSchema; the foreign key still protects parent deletion races. */
+/** The caller applies CreateSchema; parent locks protect lifecycle state until the insert commits. */
 export async function create(
   wellId: string,
   data: WellboreSurveyStationCreate,
   executor: DB | Transaction = db,
 ) {
-  await requireWell(wellId, executor);
   try {
-    return await queries.create(wellId, data, executor);
+    return await executor.transaction(async (tx) => {
+      await requireWritableWell(wellId, tx);
+      return queries.create(wellId, data, tx);
+    });
   } catch (error) {
     throw mapWellboreDatabaseError(error, "SURVEY_STATION", "create");
   }
@@ -55,13 +57,13 @@ export async function update(
 ) {
   try {
     return await executor.transaction(async (tx) => {
+      await requireWritableWell(wellId, tx);
       const existing = await queries.findByIdAndWellIdForUpdate(
         recordId,
         wellId,
         tx,
       );
       if (!existing) {
-        await requireWell(wellId, tx);
         throw new DomainError(
           "SURVEY_STATION_NOT_FOUND",
           "Survey station not found in this well.",
@@ -103,24 +105,22 @@ export async function update(
   }
 }
 
-/** DELETE RETURNING avoids a preliminary resource read; a miss still distinguishes a missing well. */
+/** Parent lifecycle guards and deletion share the same transaction. */
 export async function remove(
   wellId: string,
   recordId: string,
   executor: DB | Transaction = db,
 ) {
   try {
-    const deleted = await queries.deleteByIdAndWellId(
-      recordId,
-      wellId,
-      executor,
-    );
-    if (deleted) return deleted;
-    await requireWell(wellId, executor);
-    throw new DomainError(
-      "SURVEY_STATION_NOT_FOUND",
-      "Survey station not found in this well.",
-    );
+    return await executor.transaction(async (tx) => {
+      await requireWritableWell(wellId, tx);
+      const deleted = await queries.deleteByIdAndWellId(recordId, wellId, tx);
+      if (deleted) return deleted;
+      throw new DomainError(
+        "SURVEY_STATION_NOT_FOUND",
+        "Survey station not found in this well.",
+      );
+    });
   } catch (error) {
     throw mapWellboreDatabaseError(error, "SURVEY_STATION", "remove");
   }

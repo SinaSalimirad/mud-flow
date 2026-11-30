@@ -32,3 +32,28 @@ export async function findById(
     .limit(1);
   return well;
 }
+
+/** Resolve the parent without locking; mutation guards must re-read the well after locking Project. */
+export async function findParentById(wellId: string, executor: Transaction) {
+  const [well] = await executor
+    .select({ project_id: wells.project_id })
+    .from(wells)
+    .where(eq(wells.id, wellId))
+    .limit(1);
+  return well;
+}
+
+/** Acquire only after the Project lock, including the latest relationship and archive state. */
+export async function findByIdForShare(wellId: string, executor: Transaction) {
+  const [well] = await executor
+    .select({
+      id: wells.id,
+      project_id: wells.project_id,
+      archived_at: wells.archived_at,
+    })
+    .from(wells)
+    .where(eq(wells.id, wellId))
+    .limit(1)
+    .for("share");
+  return well;
+}
