@@ -3,6 +3,7 @@ import { DomainError } from "./domain-error";
 
 function domainStatus(code: string) {
   switch (code) {
+    case "MUD_PIT_CONFIGURATION_NOT_FOUND":
     case "SOLIDS_CONTROL_CONFIGURATION_NOT_FOUND":
     case "PUMP_CONFIGURATION_NOT_FOUND":
     case "DRILL_STRING_NOT_FOUND":
@@ -14,6 +15,7 @@ function domainStatus(code: string) {
       return 404;
     case "DUPLICATE_PLANNED_SECTION_DEPTH":
     case "DUPLICATE_SURVEY_STATION":
+    case "MUD_PIT_CONFIGURATION_REVISION_EXISTS":
     case "SOLIDS_CONTROL_CONFIGURATION_REVISION_EXISTS":
     case "PUMP_CONFIGURATION_REVISION_EXISTS":
     case "DRILL_STRING_REVISION_EXISTS":
@@ -22,6 +24,7 @@ function domainStatus(code: string) {
     case "WELL_ARCHIVED":
     case "DUPLICATE_WELL_NAME":
       return 409;
+    case "INVALID_MUD_PIT_CONFIGURATION":
     case "INVALID_SOLIDS_CONTROL_CONFIGURATION":
     case "INVALID_PUMP_CONFIGURATION":
     case "INVALID_DRILL_STRING":
