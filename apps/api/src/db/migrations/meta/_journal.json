@@ -78,6 +78,13 @@
       "when": 1796029385907,
       "tag": "0010_add_mud_pits",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796029385908,
+      "tag": "0011_add_mud_properties",
+      "breakpoints": true
     }
   ]
 }

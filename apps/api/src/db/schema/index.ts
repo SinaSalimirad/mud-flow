@@ -9,3 +9,4 @@ export * from "./drill-string.schema";
 export * from "./pump.schema";
 export * from "./solids-control.schema";
 export * from "./mud-pit.schema";
+export * from "./mud-property.schema";
