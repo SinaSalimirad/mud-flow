@@ -1,4 +1,6 @@
 import { Elysia } from "elysia";
+import { inventoryGridQuerySchema, inventoryGridResponseSchema, inventoryGridSaveSchema, inventoryGridSavedSchema } from "validation";
+import { getDailyGrid, saveDailyGrid } from "./inventory-grid.service";
 import { inventoryAnalyticsQuerySchema, inventoryAnalyticsResponseSchema, inventoryCostQuerySchema, inventoryCostSchema, inventoryMovementCreateSchema, inventoryMovementQuerySchema, inventoryMovementSchema, inventoryMovementsResponseSchema, inventoryPageSchema, inventoryProductCreateSchema, inventoryProductSchema, inventoryProductsResponseSchema, inventoryWellParamsSchema } from "validation";
 import { z } from "zod";
 import * as service from "./inventory.service";
@@ -8,6 +10,14 @@ const error = z.strictObject({ code: z.string(), message: z.string() });
 const errors = { 400: error, 404: error, 409: error, 422: error, 500: error };
 const tags = ["Product & Inventory"];
 export const inventoryController = new Elysia({ name: "inventory-controller", prefix: "/wells/:wellId/inventory" })
+  .get("/daily-grid", ({ params, query }) => getDailyGrid(params.wellId, query), {
+    params: inventoryWellParamsSchema, query: inventoryGridQuerySchema, response: { 200: inventoryGridResponseSchema, ...errors },
+    detail: { tags, summary: "All well products and daily/section/month/well totals as of a report date" },
+  })
+  .post("/daily-grid", async ({ params, body, status }) => status(201, await saveDailyGrid(params.wellId, body)), {
+    parse: "json", params: inventoryWellParamsSchema, body: inventoryGridSaveSchema, response: { 201: inventoryGridSavedSchema, ...errors },
+    detail: { tags, summary: "Append daily grid entries atomically for one reporting section" },
+  })
   .get("/products", ({ params, query }) => service.listProducts(params.wellId, query), {
     params: inventoryWellParamsSchema, query: inventoryPageSchema, response: { 200: inventoryProductsResponseSchema, ...errors }, detail: { tags, summary: "List the well product catalog" },
   })

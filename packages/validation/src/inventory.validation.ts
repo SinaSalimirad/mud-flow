@@ -39,9 +39,10 @@ const movementShape = {
   unit_price: price.nullable(), currency: currency.nullable(),
   note: z.string().trim().max(2000).nullable(),
 };
-export const inventoryMovementCreateSchema = z.strictObject({
+export const inventoryMovementInputSchema = z.strictObject({
   ...movementShape, expected_previous_id: z.uuid().nullable(),
-}).refine((row) => (row.unit_price === null) === (row.currency === null), {
+});
+export const inventoryMovementCreateSchema = inventoryMovementInputSchema.refine((row) => (row.unit_price === null) === (row.currency === null), {
   path: ["currency"], error: "Price and currency must be supplied together.",
 });
 export type InventoryMovementCreate = z.infer<typeof inventoryMovementCreateSchema>;
