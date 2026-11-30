@@ -3,6 +3,7 @@ import {
   check,
   numeric,
   pgTable,
+  unique,
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
@@ -44,6 +45,7 @@ export const wellboreGeometryProgramSections = pgTable(
     ...timestamps,
   },
   (table) => [
+    unique("inv_program_section_well_id_unique").on(table.well_id, table.id),
     // One linear program per well: unique ending depths also index well-scoped ordered reads.
     uniqueIndex("wellbore_geometry_program_sections_well_id_td_uidx").on(
       table.well_id,

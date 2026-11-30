@@ -4,3 +4,4 @@ export * from "./pumps/output";
 export * from "./solids-control/usage";
 export * from "./mud-pits/volumes";
 export * from "./mud-properties/rheology";
+export * from "./inventory/stock";
