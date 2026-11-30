@@ -3,6 +3,7 @@ import { env } from "../config/env";
 import { closeDb, db } from "./index";
 import { seedDrillString } from "./seed-drill-string";
 import { seedPumps } from "./seed-pumps";
+import { seedMudPits } from "./seed-mud-pits";
 import { seedSolidsControl } from "./seed-solids-control";
 import {
   projects,
@@ -131,8 +132,10 @@ try {
   console.log(`Created ${pumps} pump snapshots; existing records were preserved.`);
   const solidsControl = await seedSolidsControl();
   console.log(`Created ${solidsControl} solids control snapshots; existing records were preserved.`);
+  const mudPits = await seedMudPits();
+  console.log(`Created ${mudPits} mud pit snapshots; existing records were preserved.`);
   console.log(`Well ID: ${demoWellId}`);
-  console.log(`Open ${env.WEB_ORIGIN} and select DEMO-01 for geometry, drill string, pumps and solids control, or open /wells and /projects for management.`);
+  console.log(`Open ${env.WEB_ORIGIN} and select DEMO-01 for geometry, drill string, pumps, solids control and mud pits, or open /wells and /projects for management.`);
 } catch (error) {
   console.error("Seed failed", error);
   process.exitCode = 1;

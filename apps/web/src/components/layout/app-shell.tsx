@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 
 const futureModules = [
   { label: "Daily mud reports", icon: FileText },
-  { label: "Mud pits", icon: Droplets },
   { label: "Settings", icon: Settings },
 ];
 
@@ -38,6 +37,7 @@ export function AppShell() {
   const inDrillString = useRouterState({ select: (state) => state.location.pathname === "/drill-string" || /^\/wells\/[^/]+\/drill-string\/?$/.test(state.location.pathname) });
   const inPumps = useRouterState({ select: (state) => state.location.pathname === "/pumps" || /^\/wells\/[^/]+\/pumps\/?$/.test(state.location.pathname) });
   const inSolidsControl = useRouterState({ select: (state) => state.location.pathname === "/solids-control" || /^\/wells\/[^/]+\/solids-control\/?$/.test(state.location.pathname) });
+  const inMudPits = useRouterState({ select: (state) => state.location.pathname === "/mud-pits" || /^\/wells\/[^/]+\/mud-pits\/?$/.test(state.location.pathname) });
   const [dark, setDark] = useState(initialDark);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEffect(() => {
@@ -124,6 +124,14 @@ export function AppShell() {
           >
             <Database />
             Solids Control
+          </Link>
+          <Link
+            to="/mud-pits"
+            className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start", inMudPits && "bg-sidebar-accent text-sidebar-accent-foreground")}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Droplets />
+            Mud Pits
           </Link>
           <p className="px-3 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Coming later

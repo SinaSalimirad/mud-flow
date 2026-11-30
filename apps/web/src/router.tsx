@@ -9,6 +9,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DrillStringPage } from "@/features/drill-string/drill-string-page";
 import { ProjectDetails } from "@/features/projects/project-details";
+import { MudPitPage } from "@/features/mud-pits/mud-pit-page";
 import { SolidsControlPage } from "@/features/solids-control/solids-control-page";
 import { PumpPage } from "@/features/pumps/pump-page";
 import { ProjectsPage } from "@/features/projects/projects-page";
@@ -151,6 +152,24 @@ const historicalSolidsControlRoute = createRoute({
     return <SolidsControlPage key={wellId} wellId={wellId} />;
   },
 });
+const mudPitsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mud-pits",
+  component: function ActiveMudPitsRoute() {
+    const { well, status, error, retry } = useSelectedWell();
+    if (status === "checking") return <p role="status" className="p-6 text-sm text-muted-foreground">Verifying selected well…</p>;
+    if (well) return <MudPitPage key={well.id} wellId={well.id} />;
+    return <div className="space-y-3 p-6"><h1 className="font-semibold">Select a well</h1><p className="text-sm text-muted-foreground">Choose an available well in the header or open a well from the directory.</p>{error && <><p role="alert" className="text-sm text-destructive">{error.message}</p><Button variant="outline" onClick={retry}>Retry verification</Button></>}<Link to="/wells" className={buttonVariants({ variant: "outline" })}>Well directory</Link></div>;
+  },
+});
+const historicalMudPitsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/wells/$wellId/mud-pits",
+  component: function WellMudPitsRoute() {
+    const { wellId } = historicalMudPitsRoute.useParams();
+    return <MudPitPage key={wellId} wellId={wellId} />;
+  },
+});
 const actualRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/wellbore/geometry",
@@ -180,6 +199,8 @@ export const router = createRouter({
     historicalPumpsRoute,
     solidsControlRoute,
     historicalSolidsControlRoute,
+    mudPitsRoute,
+    historicalMudPitsRoute,
     actualRoute,
     programRoute,
     surveyRoute,
