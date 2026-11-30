@@ -8,3 +8,4 @@ export * from "./drill-string.validation";
 export * from "./drill-string-calculations.validation";
 export * from "./pump.validation";
 export * from "./solids-control.validation";
+export * from "./mud-pit.validation";
