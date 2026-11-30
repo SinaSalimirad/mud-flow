@@ -43,4 +43,14 @@ export const projectApi = {
       await getApi().api.v1.projects({ projectId }).patch(body),
       projectSelectSchema,
     ),
+  archive: async (projectId: string) =>
+    readResponse(
+      await getApi().api.v1.projects({ projectId }).archive.post(undefined),
+      projectSelectSchema,
+    ),
+  restore: async (projectId: string) =>
+    readResponse(
+      await getApi().api.v1.projects({ projectId }).restore.post(undefined),
+      projectSelectSchema,
+    ),
 };
