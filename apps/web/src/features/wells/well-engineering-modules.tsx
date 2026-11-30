@@ -1,12 +1,11 @@
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight, Compass, Database, Droplets, FileText, Layers, Lock, Waves } from "lucide-react";
 import type { WellSummary } from "validation";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useSelectedWell } from "./selected-well";
 
 const futureModules = [
-  { name: "Drill String & BHA", description: "Assembly configuration", icon: Layers },
   { name: "Pumps", description: "Pump specifications", icon: Waves },
   { name: "Solids Control", description: "Surface equipment", icon: Database },
   { name: "Mud Pits", description: "Surface volumes", icon: Droplets },
@@ -31,6 +30,11 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
           <Compass className="size-6 text-primary" />
           <div><h3 className="font-medium">Wellbore</h3><p className="text-sm text-muted-foreground">Geometry, planned sections and survey.</p></div>
           <Button variant="outline" disabled={unavailable} onClick={openWorkspace}>Open workspace <ArrowUpRight /></Button>
+        </Card>
+        <Card className="space-y-3 p-4">
+          <Layers className="size-6 text-primary" />
+          <div><h3 className="font-medium">Drill String & BHA</h3><p className="text-sm text-muted-foreground">Configuration history, volumes and assembly preview.</p></div>
+          <Link to="/wells/$wellId/drill-string" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View history" : "Open configurations"} <ArrowUpRight /></Link>
         </Card>
         {futureModules.map(({ name, description, icon: Icon }) => (
           <Card key={name} className="space-y-3 p-4">

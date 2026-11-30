@@ -26,9 +26,15 @@ export type ConfigurationDraft = {
   bit: BitDraft | null;
 };
 
+let draftKey = 0;
+export function nextDraftKey() {
+  draftKey += 1;
+  return String(draftKey);
+}
+
 export function blankComponent(): ComponentDraft {
   return {
-    key: crypto.randomUUID(),
+    key: nextDraftKey(),
     name: "",
     tool_type: "drill-pipe",
     is_bha: false,
@@ -51,7 +57,7 @@ function bitDraft(bit: Bit): BitDraft {
     manufacturer: text(bit.manufacturer),
     known_tfa_in2: text(bit.known_tfa_in2),
     nozzles: bit.nozzles.map((nozzle) => ({
-      key: crypto.randomUUID(),
+      key: nextDraftKey(),
       size_32nd_inch: text(nozzle.size_32nd_inch),
       quantity: text(nozzle.quantity),
     })),
@@ -65,7 +71,7 @@ export function initialDraft(snapshot?: DrillString): ConfigurationDraft {
     reference_length_m: text(snapshot?.reference_length_m),
     downhole_pressure_loss_psi: text(snapshot?.downhole_pressure_loss_psi),
     components: snapshot ? snapshot.components.map((component) => ({
-      ...component, key: crypto.randomUUID(),
+      ...component, key: nextDraftKey(),
       length_m: text(component.length_m),
       outer_diameter_inch: text(component.outer_diameter_inch),
       inner_diameter_inch: text(component.inner_diameter_inch),
