@@ -1,0 +1,33 @@
+import { inventoryProductCreateSchema } from "validation";
+
+// DMR-SAVA-009 PList B6:I33. Codes are synthetic; unknown package units are preserved.
+export const demoInventoryProducts = inventoryProductCreateSchema.array().parse([
+  { code: "DEMO-P01", name: "Barite", package_quantity: 1.5, package_unit: "mt", sg: 4.2, origin: "local", width: null, height: null },
+  { code: "DEMO-P02", name: "Bio Cide", package_quantity: 55, package_unit: "gal", sg: 1.1, origin: "local", width: null, height: null },
+  { code: "DEMO-P03", name: "Caustic Soda", package_quantity: 25, package_unit: "kg", sg: 1.1, origin: "local", width: null, height: null },
+  { code: "DEMO-P04", name: "Citric Acid", package_quantity: 25, package_unit: "kg", sg: 1.542, origin: "local", width: null, height: null },
+  { code: "DEMO-P05", name: "Defomer", package_quantity: 55, package_unit: "gal", sg: 0.95, origin: "local", width: null, height: null },
+  { code: "DEMO-P06", name: "Drilling Detergent", package_quantity: 55, package_unit: "gal", sg: 1.01, origin: "local", width: null, height: null },
+  { code: "DEMO-P07", name: "Hematite", package_quantity: 1.5, package_unit: "mt", sg: 4.7, origin: "local", width: null, height: null },
+  { code: "DEMO-P08", name: "H2S Scav (Zinc Carbonate)", package_quantity: 25, package_unit: "kg", sg: 1.1, origin: "local", width: null, height: null },
+  { code: "DEMO-P09", name: "Kwick seal F", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P10", name: "Kwick seal M", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P11", name: "Kwick seal C", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P12", name: "Lime", package_quantity: 25, package_unit: "kg", sg: 2.34, origin: "local", width: null, height: null },
+  { code: "DEMO-P13", name: "Lignosulfonate", package_quantity: 25, package_unit: "kg", sg: 2.2, origin: "foreign", width: null, height: null },
+  { code: "DEMO-P14", name: "Mica F", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P15", name: "Mica M", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P16", name: "Mica C", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P17", name: "Nut Plug F", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P18", name: "Nut Plug M", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P19", name: "Nut Plug C", package_quantity: 25, package_unit: "kg", sg: 1.11, origin: "local", width: null, height: null },
+  { code: "DEMO-P20", name: "Pipe LAX NW", package_quantity: 55, package_unit: "gal", sg: 0.9, origin: "local", width: null, height: null },
+  { code: "DEMO-P21", name: "Soda Ash", package_quantity: 50, package_unit: "kg", sg: 2.53, origin: "local", width: null, height: null },
+  { code: "DEMO-P22", name: "Sodium Bicarbonate", package_quantity: 25, package_unit: "kg", sg: 2.16, origin: "local", width: null, height: null },
+  { code: "DEMO-P23", name: "Starch HT", package_quantity: 25, package_unit: "kg", sg: 1.5, origin: "local", width: null, height: null },
+  { code: "DEMO-P24", name: "Sodium Chloride (Salt)", package_quantity: 1, package_unit: "mt", sg: 2.7, origin: "local", width: null, height: null },
+  { code: "DEMO-P25", name: "Xanthan Gum", package_quantity: 25, package_unit: "kg", sg: 1.5, origin: "foreign", width: null, height: null },
+  { code: "DEMO-P26", name: "Mud Skid", package_quantity: null, package_unit: null, sg: null, origin: "local", width: null, height: null },
+  { code: "DEMO-P27", name: "Tarpaulin (10*10, unit not recorded)", package_quantity: null, package_unit: null, sg: null, origin: "local", width: null, height: null },
+  { code: "DEMO-P28", name: "Tarpaulin (10*15, unit not recorded)", package_quantity: null, package_unit: null, sg: null, origin: "local", width: null, height: null },
+]);

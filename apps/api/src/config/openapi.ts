@@ -16,6 +16,7 @@ export const apiDocumentation = openapi({
         "Controlled development environments only. Authentication and authorization are not implemented. This API is not ready for public or multi-tenant production access. Single-resource responses are persisted records; paginated collections include data and meta; engineering numbers remain numeric and timestamps are ISO strings.",
     },
     tags: [
+      { name: "Product & Inventory", description: "Product catalog, section-aware stock movements and consumption analytics." },
       { name: "Mud Properties", description: "Dated fluid samples, laboratory readings and derived rheology." },
       { name: "Mud Pits", description: "Surface pit snapshots, capacity, volume and recorded density." },
       { name: "Solids Control", description: "Equipment configurations, screen designations and recorded usage hours." },

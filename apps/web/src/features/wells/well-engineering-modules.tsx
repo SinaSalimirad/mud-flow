@@ -53,6 +53,11 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
           <div><h3 className="font-medium">Mud Properties</h3><p className="text-sm text-muted-foreground">Dated laboratory samples, rheology, filtration and chemistry.</p></div>
           <Link to="/wells/$wellId/mud-properties" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View history" : "Open samples"} <ArrowUpRight /></Link>
         </Card>
+        <Card className="space-y-3 p-4">
+          <Database className="size-6 text-primary" />
+          <div><h3 className="font-medium">Product &amp; Inventory</h3><p className="text-sm text-muted-foreground">Chemical stock and monthly, section and cumulative consumption.</p></div>
+          <Link to="/wells/$wellId/inventory" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View history" : "Open inventory"} <ArrowUpRight /></Link>
+        </Card>
         {futureModules.map(({ name, description, icon: Icon }) => (
           <Card key={name} className="space-y-3 p-4">
             <div className="flex items-center justify-between"><Icon className="size-6 text-muted-foreground" /><Lock className="size-4 text-muted-foreground" /></div>
