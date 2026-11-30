@@ -4,6 +4,7 @@ import { closeDb, db } from "./index";
 import { seedDrillString } from "./seed-drill-string";
 import { seedPumps } from "./seed-pumps";
 import { seedMudPits } from "./seed-mud-pits";
+import { seedInventory } from "./seed-inventory";
 import { seedMudProperties } from "./seed-mud-properties";
 import { seedSolidsControl } from "./seed-solids-control";
 import {
@@ -137,6 +138,8 @@ try {
   console.log(`Created ${mudPits} mud pit snapshots; existing records were preserved.`);
   const mudProperties = await seedMudProperties();
   console.log(`Created ${mudProperties} mud property snapshots; existing records were preserved.`);
+  const inventory = await seedInventory();
+  console.log(`Created ${inventory} demo inventory products; existing ledgers were preserved.`);
   console.log(`Well ID: ${demoWellId}`);
   console.log(`Open ${env.WEB_ORIGIN} and select DEMO-01 for geometry, drill string, pumps, solids control and mud pits, or open /wells and /projects for management.`);
 } catch (error) {
