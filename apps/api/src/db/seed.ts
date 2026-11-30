@@ -13,6 +13,7 @@ import {
   demoOrganizationId,
   demoProgram,
   demoProjectId,
+  demoSpudDate,
   demoSurvey,
   demoWellId,
 } from "./seed-data";
@@ -36,11 +37,11 @@ async function seedWellbore() {
     if (created.length === 0) return false;
 
     const spudDate = wellCreateSchema.shape.spud_date.safeParse(
-      process.env.DEMO_SPUD_DATE,
+      process.env.DEMO_SPUD_DATE ?? demoSpudDate,
     );
     if (!spudDate.success)
       throw new Error(
-        "Set DEMO_SPUD_DATE to an explicit YYYY-MM-DD date before creating the demo well.",
+        "DEMO_SPUD_DATE must be a valid YYYY-MM-DD date when provided.",
       );
     await tx.insert(wells).values({
       id: demoWellId,

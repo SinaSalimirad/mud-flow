@@ -7,6 +7,8 @@ import {
 export const demoProjectId = "d3500000-0000-4000-8000-000000000001";
 export const demoWellId = "d3500000-0000-4000-8000-000000000002";
 export const demoOrganizationId = "d3500000-0000-4000-8000-000000000003";
+// Fictional fixture date, not a backfill or a historical field measurement.
+export const demoSpudDate = "2026-07-28";
 
 // Illustrative directional well data, not an engineering design or field measurements.
 export const demoIntervals = wellboreGeometryIntervalDataSchema.array().parse([
