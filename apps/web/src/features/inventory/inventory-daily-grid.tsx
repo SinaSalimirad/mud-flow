@@ -71,7 +71,7 @@ function GridEditor({ wellId, grid, writable, editing, onEditingChange, refreshi
       <div className="flex flex-wrap gap-2">
         {!editing ? <>
           <Button variant="outline" disabled={refreshing} onClick={reload}>Refresh</Button>
-          <Button disabled={!writable || refreshing || !grid.rows.some((row) => row.can_append)} onClick={() => { mutation.reset(); onEditingChange(true); }}>Edit daily grid</Button>
+          <Button disabled={!writable || refreshing || mutation.isPending || !grid.rows.some((row) => row.can_append)} onClick={() => { mutation.reset(); onEditingChange(true); }}>Edit daily grid</Button>
         </> : <>
           <Button variant="outline" disabled={mutation.isPending || !writable} onClick={carryForward}>Confirm zero activity / carry forward</Button>
           <Button variant="outline" disabled={mutation.isPending} onClick={() => { setDraft({}); setError(""); setAcknowledged(false); mutation.reset(); onEditingChange(false); }}>Cancel</Button>

@@ -7,6 +7,16 @@ function CostSummary({ label, result }: { label: string; result: InventoryAnalyt
   return <p className="text-xs">{label}: {result.summary.costs.map((row) => `${row.known_cost} ${row.currency}`).join("; ") || "not recorded"} · Unpriced used rows: {result.summary.unpriced_used_rows}</p>;
 }
 
+function ScopeDetails({ title, result }: { title: string; result: InventoryAnalyticsResponse | null }) {
+  if (!result) return null;
+  return <ReportTable title={title} headings={["Product", "Received", "Used", "Backload", "Quantity used", "Known cost"]} rows={result.data.map((row) => ({
+    id: row.product.id,
+    cells: [row.product.name, row.received, row.used, row.backload,
+      row.net_used === null ? "—" : `${row.net_used} ${row.product.package_unit}`,
+      row.costs.map((cost) => `${cost.known_cost} ${cost.currency}`).join("; ") + (row.unpriced_used_rows ? " · incomplete" : "") || "—"],
+  }))} />;
+}
+
 export function ReportInventoryView({ snapshot: s }: { snapshot: DailyReportSnapshot }) {
   const opening = new Map<string, DailyReportSnapshot["movements"][number]>();
   for (const movement of s.movements) {
@@ -38,6 +48,12 @@ export function ReportInventoryView({ snapshot: s }: { snapshot: DailyReportSnap
       <CostSummary label="Section-to-date known cost" result={s.section_consumption} />
       <CostSummary label="Cumulative known cost" result={s.cumulative} />
     </div>
+    <details className="space-y-3 dmr-screen-only"><summary className="cursor-pointer text-sm font-medium">Additional captured period breakdowns</summary>
+      <ScopeDetails title="Daily" result={s.daily} />
+      <ScopeDetails title="Selected section" result={s.section_consumption} />
+      <ScopeDetails title="Month-to-date" result={s.monthly} />
+      <ScopeDetails title="Cumulative" result={s.cumulative} />
+    </details>
     <p className="text-xs text-muted-foreground">One row per product with recorded stock through the report date. Missing daily values are not assumed zero. Period totals are recorded sums, not confirmation of missing days. Costs remain separated by currency. Raw movements, receipts/returns by scope, and full analytics remain available in the original captured JSON.</p>
   </section>;
 }
