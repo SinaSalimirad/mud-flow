@@ -21,7 +21,7 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
   return (
     <section aria-labelledby="engineering-heading" className="space-y-3">
       <h2 id="engineering-heading" className="font-semibold">Engineering workspace</h2>
-      {unavailable && <p className="text-sm text-muted-foreground">Restore the well and its project before opening an active engineering workspace. Drill string, pump, solids control and mud pit history remain readable.</p>}
+      {unavailable && <p className="text-sm text-muted-foreground">Restore the well and its project before opening an active engineering workspace. Engineering configuration and mud sample history remain readable.</p>}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <Card className="space-y-3 p-4">
           <Compass className="size-6 text-primary" />
@@ -47,6 +47,11 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
           <Droplets className="size-6 text-primary" />
           <div><h3 className="font-medium">Mud Pits</h3><p className="text-sm text-muted-foreground">Surface capacity, fluid volume and pit inventory.</p></div>
           <Link to="/wells/$wellId/mud-pits" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View history" : "Open configurations"} <ArrowUpRight /></Link>
+        </Card>
+        <Card className="space-y-3 p-4">
+          <Droplets className="size-6 text-primary" />
+          <div><h3 className="font-medium">Mud Properties</h3><p className="text-sm text-muted-foreground">Dated laboratory samples, rheology, filtration and chemistry.</p></div>
+          <Link to="/wells/$wellId/mud-properties" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View history" : "Open samples"} <ArrowUpRight /></Link>
         </Card>
         {futureModules.map(({ name, description, icon: Icon }) => (
           <Card key={name} className="space-y-3 p-4">

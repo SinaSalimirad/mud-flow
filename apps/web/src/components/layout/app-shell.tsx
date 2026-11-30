@@ -38,6 +38,7 @@ export function AppShell() {
   const inPumps = useRouterState({ select: (state) => state.location.pathname === "/pumps" || /^\/wells\/[^/]+\/pumps\/?$/.test(state.location.pathname) });
   const inSolidsControl = useRouterState({ select: (state) => state.location.pathname === "/solids-control" || /^\/wells\/[^/]+\/solids-control\/?$/.test(state.location.pathname) });
   const inMudPits = useRouterState({ select: (state) => state.location.pathname === "/mud-pits" || /^\/wells\/[^/]+\/mud-pits\/?$/.test(state.location.pathname) });
+  const inMudProperties = useRouterState({ select: (state) => state.location.pathname === "/mud-properties" || /^\/wells\/[^/]+\/mud-properties\/?$/.test(state.location.pathname) });
   const [dark, setDark] = useState(initialDark);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEffect(() => {
@@ -132,6 +133,14 @@ export function AppShell() {
           >
             <Droplets />
             Mud Pits
+          </Link>
+          <Link
+            to="/mud-properties"
+            className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start", inMudProperties && "bg-sidebar-accent text-sidebar-accent-foreground")}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Droplets />
+            Mud Properties
           </Link>
           <p className="px-3 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Coming later
