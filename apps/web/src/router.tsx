@@ -6,7 +6,7 @@ import {
   Navigate,
 } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/app-shell";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { ProjectDetails } from "@/features/projects/project-details";
 import { ProjectsPage } from "@/features/projects/projects-page";
 import {
@@ -17,10 +17,22 @@ import {
   SelectedWellProvider,
   useSelectedWell,
 } from "@/features/wells/selected-well";
+import { WellDetails } from "@/features/wells/well-details";
+import { WellsPage } from "@/features/wells/wells-page";
 import { WellPicker } from "@/features/wells/well-picker";
 
 function WorkspaceRoute({ tab }: { tab: WorkspaceTab }) {
-  const { well } = useSelectedWell();
+  const { well, status, error, retry, clearWell } = useSelectedWell();
+  if (status === "checking")
+    return <p role="status" className="p-6 text-sm text-muted-foreground">Verifying selected well…</p>;
+  if (status === "error")
+    return (
+      <div className="space-y-3 p-6">
+        <p role="alert" className="text-sm text-destructive">{error?.message ?? "Unable to verify the selected well."}</p>
+        <Button variant="outline" onClick={retry}>Retry verification</Button>
+        <Button variant="outline" onClick={() => clearWell()}>Choose another well</Button>
+      </div>
+    );
   if (!well) return <Navigate to="/" replace />;
   return (
     <WellboreWorkspace
@@ -69,6 +81,19 @@ const projectRoute = createRoute({
     return <ProjectDetails projectId={projectId} />;
   },
 });
+const wellsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/wells",
+  component: WellsPage,
+});
+const wellRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/wells/$wellId",
+  component: function WellRoute() {
+    const { wellId } = wellRoute.useParams();
+    return <WellDetails wellId={wellId} />;
+  },
+});
 const actualRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/wellbore/geometry",
@@ -90,6 +115,8 @@ export const router = createRouter({
     homeRoute,
     projectsRoute,
     projectRoute,
+    wellsRoute,
+    wellRoute,
     actualRoute,
     programRoute,
     surveyRoute,
