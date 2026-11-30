@@ -11,9 +11,10 @@ export function serializeConfiguration(record: ConfigurationRecord) {
 }
 
 export function serializeDrillString(record: Awaited<ReturnType<typeof findById>>): DrillString {
-  const { components, bit, ...configuration } = record;
+  const { components, bit, successor_id, ...configuration } = record;
   return {
     ...serializeConfiguration(configuration),
+    successor_id,
     components: components.map((component) => ({
       name: component.name,
       tool_type: component.tool_type,

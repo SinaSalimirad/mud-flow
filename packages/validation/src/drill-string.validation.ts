@@ -99,6 +99,7 @@ export const drillStringSummarySchema = z.strictObject({
   updated_at: timestamp,
 });
 export const drillStringSelectSchema = drillStringSummarySchema.extend({
+  successor_id: z.uuid().nullable(),
   components: z.array(drillStringComponentSchema),
   bit: drillStringBitSchema.nullable(),
 });

@@ -34,7 +34,7 @@ export async function findByIdForUpdate(wellId: string, configurationId: string,
   return record;
 }
 
-export async function findSuccessor(configurationId: string, tx: Transaction) {
+export async function findSuccessor(configurationId: string, tx: DB | Transaction) {
   const [record] = await tx.select({ id: drillStringConfigurations.id })
     .from(drillStringConfigurations)
     .where(eq(drillStringConfigurations.supersedes_id, configurationId)).limit(1);
