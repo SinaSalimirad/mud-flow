@@ -12,8 +12,13 @@ export function getApi() {
   return treaty<App>(env.data.VITE_API_URL, { parseDate: false });
 }
 
-export function checkResponse(result: { error: unknown }) {
+export function checkResponse(result: { error: unknown; response?: Response }) {
   if (!result.error) return;
+  if (!result.response) {
+    throw new Error(
+      "Could not reach the API. Check your connection and try again.",
+    );
+  }
   const error = z
     .object({ status: z.number(), value: z.unknown() })
     .safeParse(result.error);
@@ -28,7 +33,7 @@ export function checkResponse(result: { error: unknown }) {
 }
 
 export function readResponse<T>(
-  result: { data: unknown; error: unknown },
+  result: { data: unknown; error: unknown; response?: Response },
   schema: z.ZodType<T>,
 ) {
   checkResponse(result);
