@@ -37,6 +37,7 @@ function initialDark() {
 
 export function AppShell() {
   const inWellbore = useRouterState({ select: (state) => state.location.pathname.startsWith("/wellbore/") });
+  const inDrillString = useRouterState({ select: (state) => state.location.pathname === "/drill-string" || /^\/wells\/[^/]+\/drill-string\/?$/.test(state.location.pathname) });
   const [dark, setDark] = useState(initialDark);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEffect(() => {
@@ -102,8 +103,7 @@ export function AppShell() {
           </Link>
           <Link
             to="/drill-string"
-            className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}
-            activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground" }}
+            className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start", inDrillString && "bg-sidebar-accent text-sidebar-accent-foreground")}
             onClick={() => setSidebarOpen(false)}
           >
             <Layers />

@@ -1,10 +1,10 @@
-# Drill String & BHA — Backend foundation
+# Drill String & BHA
 
 ## Source and scope
 
 The BHA worksheet of the supplied daily mud reports contains an ordered string of tools, length (m), OD and ID (in), calculated displacement/capacity columns, bit details, nozzles, known TFA and downhole-tool pressure loss. DMR-SAVA-009 records drill pipe, HWDP and a whipstock; the whipstock has no recorded ID. The sheet calculates the first component's residual length from a reference depth and other lengths. These observations inform the input contract, not an endorsement of the spreadsheet's hydraulic calculations.
 
-This first implementation stores inputs and immutable configuration revisions. It deliberately does not calculate engineering outputs, associate revisions with daily reports, implement a UI, or import Excel data.
+The implementation stores immutable input revisions, calculates nominal engineering volumes in a shared workspace package, and exposes a configuration editor and historical viewer. Excel import and Daily Mud Report references remain separate future work.
 
 ## Data model
 
@@ -24,7 +24,9 @@ All paths start with /api/v1/wells/:wellId/drill-string/configurations.
 | Method | Suffix | Behavior |
 | --- | --- | --- |
 | GET | / | Paginated snapshot history, newest first |
-| GET | /:configurationId | Snapshot with ordered components and optional bit/nozzles |
+| GET | /:configurationId | Snapshot with ordered components, optional bit/nozzles and successor_id |
+| GET | /:configurationId/calculations | Snapshot-only nominal volume and TFA results |
+| GET | /:configurationId/annular-preview | Preview using current actual wellbore geometry |
 | POST | / | Create revision 1 |
 | POST | /:configurationId/revisions | Create the next revision from the tip |
 
@@ -34,4 +36,27 @@ No PATCH or DELETE is exposed. Configuration archive/restore and daily-report re
 
 Migration 0007 and its snapshot/journal were authored to match the current Drizzle model because the connector environment cannot run drizzle-kit. Before merging, use the repository's real Bun toolchain to run format/lint/typecheck, regenerate or reconcile migration metadata if necessary, and apply migrations to a disposable development database only. Do not edit an already applied historical migration. No new automated tests were requested; concurrency and engineering verification remain open.
 
-Next: agree on the shared engineering engine's treatment of unmodeled components, known vs nozzle-derived TFA, partial/unknown results, rounding, and annular segmentation. Then add configuration/history UI, seed fixtures and report integration. Authentication remains out of scope.
+## Shared engineering engine
+
+The independent `packages/engineering` workspace imports only validation types. The API computes all engineering results and the frontend displays them, so formulas are not duplicated across clients. The lockfile contains an internal workspace link; no external dependency was introduced.
+
+For validated uniform tubular inputs, convert diameters from inches to metres (0.0254 m/in). Compute internal volume from π × ID² / 4 × length; closed displacement from π × OD² / 4 × length; steel displacement is the difference. Convert cubic metres to US petroleum barrels with 0.158987294928 m³/bbl. The engine accumulates lengths in integer centimetres and does not round volume intermediates. Display rounding does not change stored inputs.
+
+Unmodeled nonzero-length components produce null volumes and null full-string totals; modeled subtotals remain separate. A zero-length interval contributes zero. An explicitly solid modeled component has ID = 0, unlike unknown ID. BHA length sums explicit is_bha membership. Nozzle TFA is π/4 × sum((size/32)² × quantity), in in². The original BHA!G26 formula in DMR-SAVA-009 uses known TFA when positive, otherwise calculates from nozzle groups. Both values and the effective source are exposed; no nozzle groups means unknown area, not zero. Downhole pressure loss is recorded, not predicted.
+
+Annular preview splits the string into measured-depth segments at actual-geometry boundaries. It assumes the string begins at MD 0 and that overlapping tubulars are nested only when their diameters are physically compatible; use the innermost bore. Gaps, ambiguous overlaps, tools with unmodeled geometry, and nominal OD >= bore invalidate affected segments. Return unknown total if any segment is unresolved, alongside modeled subtotal and depth coverage. This is not an engineering clearance check or historical geometry snapshot. Current geometry changes invalidate the preview cache. The existing actual-geometry query is unpaginated and complex overlapping interval sets should be performance-reviewed before production use.
+
+## Web workspace
+
+- /drill-string follows the verified active well; /wells/$wellId/drill-string opens a fixed well, including archived historical records.
+- Server-paginated configuration history, preceding/succeeding revision links, ordered tool forms, BHA flags, bit/nozzle groups, volume summary, annular segment details, and schematic assembly (not to scale).
+- A revision is a complete replacement input; older snapshots remain immutable. Only chain tips can be revised, enforced by the API. Parent archival disables editing; server locks remain authoritative.
+- Existing theme tokens and UI components are reused. No independent configuration deletion or archive operation is provided.
+
+## Development fixtures
+
+`bun run db:seed` adds two fictional snapshots to available DEMO-01: a fully modeled tubular assembly and a revision containing unmodeled motor/bit with nozzle groups. Deterministic seed IDs make repeated runs non-destructive. The seed skips unavailable parents and does not reset existing data.
+
+## Remaining boundaries
+
+The current module supports input snapshots and nominal engineering calculations, not hydraulics, ECD, hole cleaning or operational certification. The annular preview is based on live geometry; a future Daily Mud Report must reference immutable input and geometry versions plus an engine version for reproducible history. Authentication, report integration, source import and automated tests remain outside this milestone. No build, lint or migration execution was possible in the connector environment; verify with the actual toolchain before release.

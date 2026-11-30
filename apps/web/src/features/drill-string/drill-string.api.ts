@@ -13,6 +13,7 @@ export const drillStringKeys = {
   list: (wellId: string, page: number) => ["drill-string", wellId, "list", page] as const,
   detail: (wellId: string, id: string) => ["drill-string", wellId, "detail", id] as const,
   calculations: (wellId: string, id: string) => ["drill-string", wellId, "calculations", id] as const,
+  annularScope: (wellId: string) => ["drill-string", wellId, "annular"] as const,
   annular: (wellId: string, id: string) => ["drill-string", wellId, "annular", id] as const,
 };
 
@@ -38,6 +39,9 @@ export const drillStringApi = {
   }),
   annular: (wellId: string, configurationId: string) => queryOptions({
     queryKey: drillStringKeys.annular(wellId, configurationId),
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
     queryFn: async () => readResponse(await configurations(wellId)({ configurationId })["annular-preview"].get(), drillStringAnnularResultSchema),
   }),
   create: async (wellId: string, input: DrillStringCreate) =>

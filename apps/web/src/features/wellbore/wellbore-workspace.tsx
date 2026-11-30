@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ChevronRight, PanelRight } from "lucide-react";
@@ -10,6 +10,7 @@ import type {
 } from "validation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { drillStringKeys } from "@/features/drill-string/drill-string.api";
 import { cn } from "@/lib/utils";
 import { GeometryEditor } from "./geometry-editor";
 import { ProgramEditor } from "./program-editor";
@@ -115,6 +116,7 @@ export function WellboreWorkspace({
   wellName: string;
   tab: WorkspaceTab;
 }) {
+  const client = useQueryClient();
   const [showPreview, setShowPreview] = useState(true);
   const actual = useQuery(intervalApi.list(wellId));
   const program = useQuery(programApi.list(wellId));
@@ -226,7 +228,10 @@ export function WellboreWorkspace({
           }}
           queryKey={wellboreKeys.intervals(wellId)}
           getRecord={(id) => intervalApi.get(wellId, id)}
-          remove={(id) => intervalApi.remove(wellId, id)}
+          remove={async (id) => {
+            await intervalApi.remove(wellId, id);
+            await client.invalidateQueries({ queryKey: drillStringKeys.annularScope(wellId) });
+          }}
           label={(row) => `${row.section_type} at ${row.bottom_md_m} m`}
           editor={(record, close) => (
             <GeometryEditor wellId={wellId} record={record} onClose={close} />

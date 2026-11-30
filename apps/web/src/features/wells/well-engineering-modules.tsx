@@ -24,7 +24,7 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
   return (
     <section aria-labelledby="engineering-heading" className="space-y-3">
       <h2 id="engineering-heading" className="font-semibold">Engineering workspace</h2>
-      {unavailable && <p className="text-sm text-muted-foreground">Restore the well and its project before opening an active engineering workspace.</p>}
+      {unavailable && <p className="text-sm text-muted-foreground">Restore the well and its project before opening an active engineering workspace. Drill string history remains readable.</p>}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <Card className="space-y-3 p-4">
           <Compass className="size-6 text-primary" />
