@@ -7,3 +7,4 @@ export * from "./wellbore-geometry-program-section.schema";
 export * from "./wellbore-survey-station.schema";
 export * from "./drill-string.schema";
 export * from "./pump.schema";
+export * from "./solids-control.schema";

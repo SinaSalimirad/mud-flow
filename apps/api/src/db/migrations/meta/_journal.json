@@ -64,6 +64,13 @@
       "when": 1796029385905,
       "tag": "0008_add_pump_configurations",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796029385906,
+      "tag": "0009_add_solids_control",
+      "breakpoints": true
     }
   ]
 }

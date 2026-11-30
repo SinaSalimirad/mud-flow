@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 
 const futureModules = [
   { label: "Daily mud reports", icon: FileText },
-  { label: "Solids control", icon: Database },
   { label: "Mud pits", icon: Droplets },
   { label: "Settings", icon: Settings },
 ];
@@ -38,6 +37,7 @@ export function AppShell() {
   const inWellbore = useRouterState({ select: (state) => state.location.pathname.startsWith("/wellbore/") });
   const inDrillString = useRouterState({ select: (state) => state.location.pathname === "/drill-string" || /^\/wells\/[^/]+\/drill-string\/?$/.test(state.location.pathname) });
   const inPumps = useRouterState({ select: (state) => state.location.pathname === "/pumps" || /^\/wells\/[^/]+\/pumps\/?$/.test(state.location.pathname) });
+  const inSolidsControl = useRouterState({ select: (state) => state.location.pathname === "/solids-control" || /^\/wells\/[^/]+\/solids-control\/?$/.test(state.location.pathname) });
   const [dark, setDark] = useState(initialDark);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEffect(() => {
@@ -116,6 +116,14 @@ export function AppShell() {
           >
             <Waves />
             Mud Pumps
+          </Link>
+          <Link
+            to="/solids-control"
+            className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start", inSolidsControl && "bg-sidebar-accent text-sidebar-accent-foreground")}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Database />
+            Solids Control
           </Link>
           <p className="px-3 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Coming later
