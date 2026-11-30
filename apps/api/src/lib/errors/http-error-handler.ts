@@ -28,6 +28,7 @@ function domainStatus(code: string) {
     case "WELL_ARCHIVED":
     case "DUPLICATE_WELL_NAME":
       return 409;
+    case "INVALID_HYDRAULICS":
     case "INVALID_INVENTORY":
     case "INVALID_MUD_PROPERTY_CONFIGURATION":
     case "INVALID_MUD_PIT_CONFIGURATION":

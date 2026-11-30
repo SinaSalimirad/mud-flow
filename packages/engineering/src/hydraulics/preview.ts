@@ -40,7 +40,8 @@ export function calculateHydraulics(input: {
   const tool = string.downhole_pressure_loss_psi;
   const surface = selection.surface_loss_psi;
   const losses = [pipeLoss, annularLoss, bit.bit_loss_psi, tool, surface];
-  const total = losses.some((loss) => loss === null) ? null : finite(losses.reduce<number>((sum, loss) => sum + (loss ?? 0), 0));
+  const inconsistentStaticLoss = flow === 0 && ((tool ?? 0) > 0 || (surface ?? 0) > 0);
+  const total = inconsistentStaticLoss || losses.some((loss) => loss === null) ? null : finite(losses.reduce<number>((sum, loss) => sum + (loss ?? 0), 0));
   const tvd = selection.tvd_m;
   const validTvd = tvd !== null && tvd > 0 && tvd <= stringResult.total_length_m;
   const ecd = validTvd && tvd !== null && density !== null && annularLoss !== null ? finite(density + annularLoss * 144 / (tvd / 0.3048)) : null;
