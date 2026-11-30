@@ -20,7 +20,6 @@ import { WellSelector } from "@/features/wells/well-selector";
 import { cn } from "@/lib/utils";
 
 const futureModules = [
-  { label: "Daily mud reports", icon: FileText },
   { label: "Settings", icon: Settings },
 ];
 
@@ -42,6 +41,7 @@ export function AppShell() {
   const inMudProperties = useRouterState({ select: (state) => state.location.pathname === "/mud-properties" || /^\/wells\/[^/]+\/mud-properties\/?$/.test(state.location.pathname) });
   const inInventory = useRouterState({ select: (state) => state.location.pathname === "/inventory" || /^\/wells\/[^/]+\/inventory\/?$/.test(state.location.pathname) });
   const inHydraulics = useRouterState({ select: (state) => state.location.pathname === "/hydraulics" || /^\/wells\/[^/]+\/hydraulics\/?$/.test(state.location.pathname) });
+  const inDailyReports = useRouterState({ select: (state) => state.location.pathname === "/daily-reports" || /^\/wells\/[^/]+\/daily-reports\/?$/.test(state.location.pathname) });
   const [dark, setDark] = useState(initialDark);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEffect(() => {
@@ -155,6 +155,9 @@ export function AppShell() {
           </Link>
           <Link to="/hydraulics" className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start", inHydraulics && "bg-sidebar-accent text-sidebar-accent-foreground")} onClick={() => setSidebarOpen(false)}>
             <Gauge /> Hydraulics
+          </Link>
+          <Link to="/daily-reports" className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start", inDailyReports && "bg-sidebar-accent text-sidebar-accent-foreground")} onClick={() => setSidebarOpen(false)}>
+            <FileText /> Daily Mud Reports
           </Link>
           <p className="px-3 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Coming later

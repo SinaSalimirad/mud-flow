@@ -1,13 +1,9 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, Compass, Database, Droplets, FileText, Gauge, Layers, Lock, Waves } from "lucide-react";
+import { ArrowUpRight, Compass, Database, Droplets, FileText, Gauge, Layers, Waves } from "lucide-react";
 import type { WellSummary } from "validation";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useSelectedWell } from "./selected-well";
-
-const futureModules = [
-  { name: "Daily Mud Reports", description: "Operational reporting", icon: FileText },
-];
 
 export function WellEngineeringModules({ well, unavailable }: { well: WellSummary; unavailable: boolean }) {
   const { selectWell } = useSelectedWell();
@@ -63,13 +59,11 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
           <div><h3 className="font-medium">Hydraulics</h3><p className="text-sm text-muted-foreground">Unsaved circulation preview with current geometry and selected revisions.</p></div>
           <Link to="/wells/$wellId/hydraulics" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>Open preview <ArrowUpRight /></Link>
         </Card>
-        {futureModules.map(({ name, description, icon: Icon }) => (
-          <Card key={name} className="space-y-3 p-4">
-            <div className="flex items-center justify-between"><Icon className="size-6 text-muted-foreground" /><Lock className="size-4 text-muted-foreground" /></div>
-            <div><h3 className="font-medium">{name}</h3><p className="text-sm text-muted-foreground">{description}</p></div>
-            <p className="text-xs text-muted-foreground">Coming later</p>
-          </Card>
-        ))}
+        <Card className="space-y-3 p-4">
+          <FileText className="size-6 text-primary" />
+          <div><h3 className="font-medium">Daily Mud Reports</h3><p className="text-sm text-muted-foreground">Daily captures, volume accounting, consumption and finalized report history.</p></div>
+          <Link to="/wells/$wellId/daily-reports" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View reports" : "Open reports"} <ArrowUpRight /></Link>
+        </Card>
       </div>
     </section>
   );

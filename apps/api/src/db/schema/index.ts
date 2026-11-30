@@ -11,3 +11,4 @@ export * from "./solids-control.schema";
 export * from "./mud-pit.schema";
 export * from "./mud-property.schema";
 export * from "./inventory.schema";
+export * from "./daily-report.schema";

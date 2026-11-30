@@ -6,3 +6,4 @@ export * from "./mud-pits/volumes";
 export * from "./mud-properties/rheology";
 export * from "./inventory/stock";
 export * from "./hydraulics/preview";
+export * from "./daily-report/volume";
