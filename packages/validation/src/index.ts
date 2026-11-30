@@ -11,3 +11,4 @@ export * from "./solids-control.validation";
 export * from "./mud-pit.validation";
 export * from "./mud-property.validation";
 export * from "./inventory.validation";
+export * from "./hydraulics.validation";
