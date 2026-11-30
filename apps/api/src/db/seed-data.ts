@@ -1,4 +1,8 @@
 import {
+  type ProjectCreate,
+  type ProjectStatus,
+  type WellCreate,
+  type WellStatus,
   wellboreGeometryIntervalDataSchema,
   wellboreGeometryProgramSectionDataSchema,
   wellboreSurveyStationDataSchema,
@@ -121,3 +125,132 @@ export const demoSurvey = wellboreSurveyStationDataSchema.array().parse([
   { md_m: 4000, inclination_deg: 65, azimuth_deg: 55 },
   { md_m: 4200, inclination_deg: 65, azimuth_deg: 55 },
 ]);
+
+type DemoManagementWell = {
+  id: string;
+  input: WellCreate;
+  status: WellStatus;
+  archivedAt: string | null;
+};
+
+type DemoManagementProject = {
+  id: string;
+  input: ProjectCreate;
+  status: ProjectStatus;
+  archivedAt: string | null;
+  wells: DemoManagementWell[];
+};
+
+// Independent project markers let existing development databases receive new fixtures
+// without resetting the original wellbore demo or overwriting user edits.
+const activeProjectId = "d3500000-0000-4000-8000-000000000010";
+const archivedProjectId = "d3500000-0000-4000-8000-000000000020";
+
+export const demoManagementProjects: DemoManagementProject[] = [
+  {
+    id: activeProjectId,
+    input: {
+      organizationId: demoOrganizationId,
+      name: "Demo Development Project",
+      field: "Demo North Field",
+      description: "Fictional fixtures for well management and lifecycle workflows.",
+      startDate: "2026-07-01",
+      currency: "USD",
+    },
+    status: "ongoing",
+    archivedAt: null,
+    wells: [
+      {
+        id: "d3500000-0000-4000-8000-000000000011",
+        input: {
+          project_id: activeProjectId,
+          name: "DEMO-02",
+          designation: "development",
+          well_type: "vertical",
+          rig_name: "Demo Rig 02",
+          rig_type: "onshore",
+          spud_date: "2026-08-05",
+          water_depth: null,
+        },
+        status: "active",
+        archivedAt: null,
+      },
+      {
+        id: "d3500000-0000-4000-8000-000000000012",
+        input: {
+          project_id: activeProjectId,
+          name: "DEMO-03",
+          designation: "appraisal",
+          well_type: "directional",
+          rig_name: "Demo Offshore Rig",
+          rig_type: "offshore",
+          spud_date: "2026-09-10",
+          water_depth: null,
+        },
+        status: "pending",
+        archivedAt: null,
+      },
+      {
+        id: "d3500000-0000-4000-8000-000000000013",
+        input: {
+          project_id: activeProjectId,
+          name: "DEMO-04",
+          designation: "injection",
+          well_type: "vertical",
+          rig_name: "Demo Rig 03",
+          rig_type: "onshore",
+          spud_date: "2026-07-15",
+          water_depth: null,
+        },
+        status: "finished",
+        archivedAt: "2026-10-01T00:00:00.000Z",
+      },
+    ],
+  },
+  {
+    id: archivedProjectId,
+    input: {
+      organizationId: demoOrganizationId,
+      name: "Demo Historical Project",
+      field: "Demo South Field",
+      description: "Fictional archived parent with preserved well records.",
+      startDate: "2026-01-01",
+      endDate: "2026-06-30",
+      currency: "EUR",
+    },
+    status: "finished",
+    archivedAt: "2026-07-01T00:00:00.000Z",
+    wells: [
+      {
+        id: "d3500000-0000-4000-8000-000000000021",
+        input: {
+          project_id: archivedProjectId,
+          name: "DEMO-05",
+          designation: "exploration",
+          well_type: "directional",
+          rig_name: "Demo Rig 04",
+          rig_type: "onshore",
+          spud_date: "2026-02-01",
+          water_depth: null,
+        },
+        status: "finished",
+        archivedAt: null,
+      },
+      {
+        id: "d3500000-0000-4000-8000-000000000022",
+        input: {
+          project_id: archivedProjectId,
+          name: "DEMO-06",
+          designation: "observation",
+          well_type: "vertical",
+          rig_name: "Demo Rig 04",
+          rig_type: "onshore",
+          spud_date: "2026-03-01",
+          water_depth: null,
+        },
+        status: "suspended",
+        archivedAt: "2026-06-15T00:00:00.000Z",
+      },
+    ],
+  },
+];
