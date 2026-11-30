@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "NODE_ENV=test bun test --timeout 10000 --preload ./tests/setup.ts ./src"
   },
   "dependencies": {
     "@elysiajs/eden": "^1.4.0",
@@ -34,10 +35,12 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
+    "@testing-library/react": "^16.3.3",
     "@types/bun": "^1.4.4",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "happy-dom": "^21.0.4",
     "tailwindcss": "^4.1.0",
     "vite": "^7.0.0"
   }

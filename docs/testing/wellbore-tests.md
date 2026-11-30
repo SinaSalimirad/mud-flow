@@ -1,6 +1,6 @@
 # Wellbore tests
 
-Tests use Bun, the actual Elysia app, Drizzle, and PostgreSQL. No authentication or authorization exists; well-scoping tests verify resource relationships only. Public and multi-tenant production access remains unsupported.
+Tests use Bun, React Testing Library with Happy DOM, the actual Elysia app, Drizzle, and PostgreSQL. No authentication or authorization exists; well-scoping tests verify resource relationships only. Public and multi-tenant production access remains unsupported.
 
 ## Test commands
 
@@ -8,13 +8,34 @@ Run from the repository root:
 
 | Command                    | Coverage                                                                                         | Database required |
 | -------------------------- | ------------------------------------------------------------------------------------------------ | ----------------- |
-| `bun run test:unit`        | Validation, isolated controller/service-stub tests, HTTP error mapping, generated OpenAPI        | No                |
+| `bun run test:web`         | Frontend forms, navigation, search, and API response handling in a simulated DOM                 | No                |
+| `bun run test:unit`        | Frontend tests, validation, controller/service-stub tests, HTTP error mapping, generated OpenAPI | No                |
 | `bun run test:integration` | Actual queries, services, constraints, transaction rollback, row locks, test-database safeguards | Yes               |
 | `bun run test:e2e`         | Every HTTP endpoint through the real application to PostgreSQL, with no layer mocks              | Yes               |
 | `bun run test:concurrency` | Transaction, locking, service concurrency, and concurrent HTTP PATCH/POST suites                 | Yes               |
-| `bun run test`             | All unit, integration, and E2E suites                                                            | Yes               |
+| `bun run test`             | Frontend tests plus all API unit, integration, and E2E suites                                    | Yes               |
 
-The API workspace exposes the same commands with `bun run --cwd apps/api <command>`. Do not combine stubbed controller tests and database-backed E2E tests in a single bare `bun test` process: service spies and module-cached application connections could otherwise contaminate integration results. The runner gives unit tests an intentionally unused loopback database target, separates the phases, and runs each E2E file in a fresh process. Every spawned test process has a two-minute bound and every individual test has a 15-second bound.
+The API workspace exposes the API-only commands with `bun run --cwd apps/api <command>`.
+The web workspace exposes `bun run --cwd apps/web test`; root `test` and `test:unit`
+run it in a separate process before the API suite so DOM globals and frontend mocks
+cannot contaminate API tests. Frontend tests have a ten-second per-test timeout.
+Do not combine stubbed controller tests and database-backed E2E tests in a single bare `bun test` process: service spies and module-cached application connections could otherwise contaminate integration results. The API runner gives unit tests an intentionally unused loopback database target, separates the phases, and runs each E2E file in a fresh process. Every spawned API test process has a two-minute bound and every individual API test has a 15-second bound.
+
+## Frontend coverage
+
+Happy DOM tests render the real router, query client, forms, tables, dialogs, and
+edit/delete menus. Only the browser API URL is configured for tests; a deterministic
+fetch fixture supplies API responses without a database or listening server.
+CRUD tests cover actual geometry, planned sections, and survey stations, including
+changed-field PATCH requests, cache refresh, remounting, and confirmed deletion.
+Additional tests cover open-hole tubular clearing, preserving values after a rejected
+save, named-well selection, session restoration and invalid sessions, pagination and
+nullable-column search, and network failures versus actual HTTP errors.
+
+These are component integration tests, not real-browser end-to-end tests. Layout,
+responsive behavior, focus trapping, and browser CORS enforcement still require a
+real browser. The database-backed API suite independently verifies storage and
+well-list pagination, archived well/project exclusion, and query validation.
 
 ## Isolated database setup
 

@@ -30,6 +30,8 @@ export function ResourceTable<T extends { id: string }>({
     getRowId: (row) => row.id,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
+    // Nullable columns must remain searchable even when their first row is empty.
+    getColumnCanGlobalFilter: (column) => column.accessorFn !== undefined,
     getPaginationRowModel: getPaginationRowModel(),
     state: { globalFilter: filter },
     onGlobalFilterChange: setFilter,

@@ -67,6 +67,18 @@ deletions you make. It does not reset or repair an existing demo or modify other
 
 ## Verification checklist
 
+Run the frontend tests without PostgreSQL:
+
+```sh
+bun run test:web
+```
+
+The Bun suite uses Happy DOM and React Testing Library with simulated API responses.
+It covers resource CRUD, nullable-column search, network/HTTP errors, open-hole
+transitions, failed-save retry, and well selection across navigation and remounts.
+Run `bun run test` with the guarded test database configured for both frontend and
+database-backed API coverage; see [Wellbore tests](../../docs/testing/wellbore-tests.md).
+
 After installing dependencies, verify the workspace typecheck, production build, repository lint, and existing API tests using the guarded test database. Open a development well and test all three resources: create, edit, refresh, select, filter, paginate, delete, invalid input and conflict response. Confirm that a changed section type requires clearing incompatible properties and that the preview updates after mutation.
 
 Browser rendering and interactive flows need manual verification with the API running.
