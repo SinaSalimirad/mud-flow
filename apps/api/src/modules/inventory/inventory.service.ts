@@ -1,6 +1,6 @@
 import { calculateFinalStock, calculateUsedCost } from "engineering";
 import type { InventoryMovementCreate, InventoryMovementQuery, InventoryPage, InventoryProductCreate } from "validation";
-import { db } from "../../db";
+import { db, type Transaction } from "../../db";
 import { DomainError } from "../../lib/errors/domain-error";
 import { requireWell, requireWritableWell } from "../wellbore/wellbore.service-helpers";
 import * as query from "./inventory.query";
@@ -9,7 +9,7 @@ export function serializeProduct(record: query.ProductRecord) {
   return { ...record, created_at: record.created_at.toISOString() };
 }
 
-function closing(record: query.MovementRecord) {
+export function closing(record: query.MovementRecord) {
   const result = calculateFinalStock(record.initial_stock, record.received, record.used, record.backload);
   if (result === null) throw new Error("Persisted inventory violates stock bounds.");
   return result;
@@ -47,10 +47,16 @@ export async function listMovements(wellId: string, page: InventoryMovementQuery
 export async function createMovement(wellId: string, input: InventoryMovementCreate) {
   return db.transaction(async (tx) => {
     await requireWritableWell(wellId, tx);
+    return appendMovement(wellId, input, tx);
+  });
+}
+
+export async function appendMovement(wellId: string, input: InventoryMovementCreate, tx: Transaction, checkGap?: (previousDate: string | null) => void) {
     // Shared parent locks protect lifecycle; an exclusive product lock serializes its ledger.
     const product = await query.lockProduct(wellId, input.product_id, tx);
     if (!product) throw new DomainError("INVENTORY_PRODUCT_NOT_FOUND", "Product not found for this well.");
     const previous = await query.findLastMovement(wellId, product.id, tx);
+    checkGap?.(previous?.report_date ?? null);
     if ((previous?.id ?? null) !== input.expected_previous_id)
       throw new DomainError("INVENTORY_CONFLICT", "Stock history changed. Reopen the editor before recording.");
     if (previous && input.report_date < previous.report_date)
@@ -69,5 +75,4 @@ export async function createMovement(wellId: string, input: InventoryMovementCre
     const record = await query.insertMovement(wellId, { ...movement, initial_stock: initial, sequence, section_label: sectionLabel }, tx);
     if (!record) throw new Error("Inventory insert returned no record.");
     return serializeMovement(record, product);
-  });
 }

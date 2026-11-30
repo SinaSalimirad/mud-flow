@@ -13,3 +13,4 @@ export * from "./mud-property.validation";
 export * from "./inventory.validation";
 export * from "./hydraulics.validation";
 export * from "./daily-report.validation";
+export * from "./inventory-grid.validation";
