@@ -4,18 +4,12 @@ import { useState } from "react";
 import { toast } from "sonner";
 import type { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Sheet } from "@/components/ui/sheet";
+import { type EditorField, EditorInput } from "./editor-input";
+
+export type { EditorField } from "./editor-input";
 
 export type FormValues = Record<string, string>;
-export type EditorField = {
-  name: string;
-  label: string;
-  hint?: string;
-  numeric?: boolean;
-  options?: readonly { label: string; value: string }[];
-  tubularOnly?: boolean;
-};
 
 type EditorProps<T> = {
   title: string;
@@ -81,88 +75,23 @@ export function ResourceEditor<T>(props: EditorProps<T>) {
                 <>
                   <div className="grid gap-4 sm:grid-cols-2">
                     {props.fields.map((item) => {
-                      const errors = issues.filter(
-                        (issue) => issue.path[0] === item.name,
-                      );
-                      const id = `editor-${item.name}`;
-                      const change = (value: string) => {
-                        field.handleChange({ ...values, [item.name]: value });
-                        setIssues([]);
-                        mutation.reset();
-                      };
-                      const disabled =
-                        mutation.isPending || (openHole && item.tubularOnly);
                       return (
-                        <div
+                        <EditorInput
                           key={item.name}
-                          className={
-                            item.options
-                              ? "space-y-1.5 sm:col-span-2"
-                              : "space-y-1.5"
-                          }
-                        >
-                          <label
-                            htmlFor={id}
-                            className="block text-sm font-medium"
-                          >
-                            {openHole && item.name === "bore_diameter_inch"
-                              ? "Hole diameter (in)"
-                              : item.label}
-                          </label>
-                          {item.options ? (
-                            <select
-                              id={id}
-                              className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
-                              value={values[item.name] ?? ""}
-                              disabled={disabled}
-                              onChange={(event) => change(event.target.value)}
-                            >
-                              {item.options.map((option) => (
-                                <option key={option.value} value={option.value}>
-                                  {option.label}
-                                </option>
-                              ))}
-                            </select>
-                          ) : (
-                            <Input
-                              id={id}
-                              inputMode={item.numeric ? "decimal" : "text"}
-                              value={values[item.name] ?? ""}
-                              disabled={disabled}
-                              onChange={(event) => change(event.target.value)}
-                              aria-invalid={errors.length > 0}
-                              aria-describedby={
-                                errors.length
-                                  ? `${id}-error`
-                                  : item.hint
-                                    ? `${id}-hint`
-                                    : undefined
-                              }
-                              placeholder={
-                                openHole && item.tubularOnly
-                                  ? "Not applicable"
-                                  : undefined
-                              }
-                            />
-                          )}
-                          {item.hint && (
-                            <p
-                              id={`${id}-hint`}
-                              className="text-xs text-muted-foreground"
-                            >
-                              {item.hint}
-                            </p>
-                          )}
-                          {errors.length > 0 && (
-                            <p
-                              id={`${id}-error`}
-                              className="text-xs text-destructive"
-                              role="alert"
-                            >
-                              {errors.map((error) => error.message).join(" ")}
-                            </p>
-                          )}
-                        </div>
+                          item={item}
+                          value={values[item.name] ?? ""}
+                          openHole={openHole}
+                          pending={mutation.isPending}
+                          issues={issues}
+                          onChange={(value) => {
+                            field.handleChange({
+                              ...values,
+                              [item.name]: value,
+                            });
+                            setIssues([]);
+                            mutation.reset();
+                          }}
+                        />
                       );
                     })}
                   </div>
@@ -198,15 +127,11 @@ export function ResourceEditor<T>(props: EditorProps<T>) {
               );
             }}
           </form.Field>
-          {generalIssues.map((issue, index) => (
-            <p
-              key={`${index}-${issue.message}`}
-              role="alert"
-              className="text-sm text-destructive"
-            >
-              {issue.message}
+          {generalIssues.length > 0 && (
+            <p role="alert" className="text-sm text-destructive">
+              {generalIssues.map((issue) => issue.message).join(" ")}
             </p>
-          ))}
+          )}
           {mutation.error && (
             <div
               role="alert"
