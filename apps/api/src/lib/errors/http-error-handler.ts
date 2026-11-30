@@ -3,6 +3,7 @@ import { DomainError } from "./domain-error";
 
 function domainStatus(code: string) {
   switch (code) {
+    case "DRILL_STRING_NOT_FOUND":
     case "PROJECT_NOT_FOUND":
     case "WELL_NOT_FOUND":
     case "GEOMETRY_INTERVAL_NOT_FOUND":
@@ -11,11 +12,13 @@ function domainStatus(code: string) {
       return 404;
     case "DUPLICATE_PLANNED_SECTION_DEPTH":
     case "DUPLICATE_SURVEY_STATION":
+    case "DRILL_STRING_REVISION_EXISTS":
     case "RESOURCE_IN_USE":
     case "PROJECT_ARCHIVED":
     case "WELL_ARCHIVED":
     case "DUPLICATE_WELL_NAME":
       return 409;
+    case "INVALID_DRILL_STRING":
     case "INVALID_PROJECT":
     case "INVALID_WELL":
     case "INVALID_GEOMETRY_INTERVAL":
