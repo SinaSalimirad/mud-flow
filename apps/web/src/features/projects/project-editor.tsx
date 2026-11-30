@@ -13,7 +13,10 @@ import {
 import type { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
-import { ProjectFormFields, type ProjectFormValues } from "./project-form-fields";
+import {
+  ProjectFormFields,
+  type ProjectFormValues,
+} from "./project-form-fields";
 import { projectApi, projectKeys } from "./projects.api";
 
 function initialValues(project?: Project): ProjectFormValues {
@@ -83,7 +86,10 @@ export function ProjectEditor({
     setIssues([]);
     const data = editableValues(values);
     if (!project) {
-      const parsed = projectCreateSchema.safeParse({ ...data, organizationId: values.organizationId });
+      const parsed = projectCreateSchema.safeParse({
+        ...data,
+        organizationId: values.organizationId,
+      });
       if (!parsed.success) {
         setIssues(parsed.error.issues);
         return;
@@ -92,7 +98,10 @@ export function ProjectEditor({
       return;
     }
 
-    const complete = projectDataSchema.safeParse({ ...data, status: values.status });
+    const complete = projectDataSchema.safeParse({
+      ...data,
+      status: values.status,
+    });
     if (!complete.success) {
       setIssues(complete.error.issues);
       return;
@@ -132,10 +141,13 @@ export function ProjectEditor({
       pending={mutation.isPending}
       onClose={onClose}
     >
-      <form className="flex min-h-0 flex-1 flex-col" onSubmit={(event) => {
-        event.preventDefault();
-        void form.handleSubmit();
-      }}>
+      <form
+        className="flex min-h-0 flex-1 flex-col"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void form.handleSubmit();
+        }}
+      >
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">
           <form.Field name="values">
             {(field) => (
@@ -154,19 +166,35 @@ export function ProjectEditor({
           </form.Field>
           {issues.some((issue) => issue.path.length === 0) && (
             <p role="alert" className="text-sm text-destructive">
-              {issues.filter((issue) => issue.path.length === 0).map((issue) => issue.message).join(" ")}
+              {issues
+                .filter((issue) => issue.path.length === 0)
+                .map((issue) => issue.message)
+                .join(" ")}
             </p>
           )}
           {mutation.error && (
-            <div role="alert" className="rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
+            <div
+              role="alert"
+              className="rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive"
+            >
               {mutation.error.message}
             </div>
           )}
         </div>
         <footer className="flex flex-wrap justify-end gap-2 border-t p-4">
-          <Button variant="outline" disabled={mutation.isPending} onClick={onClose}>Cancel</Button>
+          <Button
+            variant="outline"
+            disabled={mutation.isPending}
+            onClick={onClose}
+          >
+            Cancel
+          </Button>
           <Button type="submit" disabled={mutation.isPending}>
-            {mutation.isPending ? "Saving…" : project ? "Save changes" : "Create project"}
+            {mutation.isPending
+              ? "Saving…"
+              : project
+                ? "Save changes"
+                : "Create project"}
           </Button>
         </footer>
       </form>

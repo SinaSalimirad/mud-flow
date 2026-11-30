@@ -21,13 +21,15 @@ export function ProjectsPage() {
   const [filters, setFilters] = useState(defaultFilters);
   const [creating, setCreating] = useState(false);
   const navigate = useNavigate();
-  const projects = useQuery(projectApi.list({
-    page,
-    page_size: 20,
-    search: filters.search.trim() || undefined,
-    status: filters.status || undefined,
-    archive: filters.archive,
-  }));
+  const projects = useQuery(
+    projectApi.list({
+      page,
+      page_size: 20,
+      search: filters.search.trim() || undefined,
+      status: filters.status || undefined,
+      archive: filters.archive,
+    }),
+  );
 
   function changeFilters(value: ProjectFiltersValue) {
     setFilters(value);
@@ -42,47 +44,95 @@ export function ProjectsPage() {
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Projects</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Manage drilling projects and their associated wells.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Manage drilling projects and their associated wells.
+          </p>
         </div>
-        <Button onClick={() => setCreating(true)}><Plus /> New project</Button>
+        <Button onClick={() => setCreating(true)}>
+          <Plus /> New project
+        </Button>
       </header>
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
           <h2 className="font-semibold">Project directory</h2>
           {projects.data && !projects.error && (
-            <p className="text-xs text-muted-foreground">{projects.data.data.length} shown</p>
+            <p className="text-xs text-muted-foreground">
+              {projects.data.data.length} shown
+            </p>
           )}
         </div>
         <ProjectFilters
           value={filters}
           onChange={changeFilters}
           fetching={projects.isFetching}
-          refresh={() => { void projects.refetch(); }}
+          refresh={() => {
+            void projects.refetch();
+          }}
         />
         {projects.isPending && (
-          <div role="status" aria-label="Loading projects" className="space-y-3 p-4">
-            {[1, 2, 3, 4].map((row) => <div key={row} className="h-12 animate-pulse rounded-md bg-muted" />)}
+          <div
+            role="status"
+            aria-label="Loading projects"
+            className="space-y-3 p-4"
+          >
+            {[1, 2, 3, 4].map((row) => (
+              <div
+                key={row}
+                className="h-12 animate-pulse rounded-md bg-muted"
+              />
+            ))}
           </div>
         )}
-        {projects.error && <div className="p-4"><ProjectQueryError error={projects.error} retry={() => { void projects.refetch(); }} /></div>}
+        {projects.error && (
+          <div className="p-4">
+            <ProjectQueryError
+              error={projects.error}
+              retry={() => {
+                void projects.refetch();
+              }}
+            />
+          </div>
+        )}
         {projects.data && !projects.error && (
           <>
             {projects.data.data.length === 0 ? (
               <div className="space-y-3 p-8 text-center">
-                <FolderOpen aria-hidden="true" className="mx-auto size-8 text-muted-foreground" />
+                <FolderOpen
+                  aria-hidden="true"
+                  className="mx-auto size-8 text-muted-foreground"
+                />
                 <p className="font-medium">No projects found</p>
-                <p className="text-sm text-muted-foreground">Change the filters or create a new project.</p>
-                <Button variant="outline" onClick={() => changeFilters(defaultFilters)}>Reset filters</Button>
+                <p className="text-sm text-muted-foreground">
+                  Change the filters or create a new project.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => changeFilters(defaultFilters)}
+                >
+                  Reset filters
+                </Button>
               </div>
-            ) : <ProjectTable rows={projects.data.data} />}
-            <ProjectPagination page={page} hasNext={projects.data.meta.has_next} pending={projects.isFetching} onChange={setPage} />
+            ) : (
+              <ProjectTable rows={projects.data.data} />
+            )}
+            <ProjectPagination
+              page={page}
+              hasNext={projects.data.meta.has_next}
+              pending={projects.isFetching}
+              onChange={setPage}
+            />
           </>
         )}
       </Card>
       {creating && (
         <ProjectEditor
           onClose={() => setCreating(false)}
-          onSaved={(record) => { void navigate({ to: "/projects/$projectId", params: { projectId: record.id } }); }}
+          onSaved={(record) => {
+            void navigate({
+              to: "/projects/$projectId",
+              params: { projectId: record.id },
+            });
+          }}
         />
       )}
     </div>

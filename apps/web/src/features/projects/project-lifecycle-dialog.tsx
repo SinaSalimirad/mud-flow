@@ -17,7 +17,10 @@ export function ProjectLifecycleDialog({
   const action = restoring ? "Restore" : "Archive";
   const client = useQueryClient();
   const mutation = useMutation({
-    mutationFn: () => restoring ? projectApi.restore(project.id) : projectApi.archive(project.id),
+    mutationFn: () =>
+      restoring
+        ? projectApi.restore(project.id)
+        : projectApi.archive(project.id),
     onSuccess: async (record) => {
       client.setQueryData(projectKeys.detail(record.id), record);
       await Promise.all([
@@ -30,14 +33,19 @@ export function ProjectLifecycleDialog({
   });
 
   return (
-    <AlertDialog.Root open onOpenChange={(open) => {
-      if (!open && !mutation.isPending) onClose();
-    }}>
+    <AlertDialog.Root
+      open
+      onOpenChange={(open) => {
+        if (!open && !mutation.isPending) onClose();
+      }}
+    >
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="fixed inset-0 z-40 bg-foreground/25" />
         <AlertDialog.Content
           className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-card p-5 shadow-lg outline-none"
-          onEscapeKeyDown={(event) => { if (mutation.isPending) event.preventDefault(); }}
+          onEscapeKeyDown={(event) => {
+            if (mutation.isPending) event.preventDefault();
+          }}
         >
           <AlertDialog.Title className="break-words font-semibold">
             {action} {project.name}?
@@ -47,10 +55,19 @@ export function ProjectLifecycleDialog({
               ? "The project becomes editable again. Archived wells remain archived."
               : "The project and its engineering records are preserved, but modifications to the project and its wellbore data will be blocked until restoration."}
           </AlertDialog.Description>
-          {mutation.error && <p role="alert" className="mt-4 rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">{mutation.error.message}</p>}
+          {mutation.error && (
+            <p
+              role="alert"
+              className="mt-4 rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive"
+            >
+              {mutation.error.message}
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap justify-end gap-2">
             <AlertDialog.Cancel asChild>
-              <Button variant="outline" disabled={mutation.isPending}>Cancel</Button>
+              <Button variant="outline" disabled={mutation.isPending}>
+                Cancel
+              </Button>
             </AlertDialog.Cancel>
             <Button
               disabled={mutation.isPending}

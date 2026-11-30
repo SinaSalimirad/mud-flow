@@ -43,9 +43,21 @@ const columns: ColumnDef<Project>[] = [
       </div>
     ),
   },
-  { accessorKey: "startDate", header: "Start date", cell: ({ row }) => row.original.startDate ?? "—" },
-  { accessorKey: "endDate", header: "End date", cell: ({ row }) => row.original.endDate ?? "—" },
-  { accessorKey: "currency", header: "Currency", cell: ({ row }) => row.original.currency ?? "—" },
+  {
+    accessorKey: "startDate",
+    header: "Start date",
+    cell: ({ row }) => row.original.startDate ?? "—",
+  },
+  {
+    accessorKey: "endDate",
+    header: "End date",
+    cell: ({ row }) => row.original.endDate ?? "—",
+  },
+  {
+    accessorKey: "currency",
+    header: "Currency",
+    cell: ({ row }) => row.original.currency ?? "—",
+  },
   {
     id: "actions",
     header: () => <span className="sr-only">Actions</span>,
@@ -80,8 +92,15 @@ export function ProjectTable({ rows }: { rows: Project[] }) {
             {table.getHeaderGroups().map((group) => (
               <tr key={group.id}>
                 {group.headers.map((header) => (
-                  <th key={header.id} scope="col" className="px-4 py-3 font-medium">
-                    {flexRender(header.column.columnDef.header, header.getContext())}
+                  <th
+                    key={header.id}
+                    scope="col"
+                    className="px-4 py-3 font-medium"
+                  >
+                    {flexRender(
+                      header.column.columnDef.header,
+                      header.getContext(),
+                    )}
                   </th>
                 ))}
               </tr>
@@ -89,7 +108,10 @@ export function ProjectTable({ rows }: { rows: Project[] }) {
           </thead>
           <tbody>
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.original.id} className="border-b last:border-0 hover:bg-muted/30">
+              <tr
+                key={row.original.id}
+                className="border-b last:border-0 hover:bg-muted/30"
+              >
                 {row.getVisibleCells().map((cell) => (
                   <td key={cell.id} className="px-4 py-3 tabular-nums">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -109,18 +131,30 @@ export function ProjectTable({ rows }: { rows: Project[] }) {
               className="block space-y-3 p-4 hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <div className="flex items-center gap-3">
-                <Folder aria-hidden="true" className="size-5 shrink-0 text-primary" />
+                <Folder
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-primary"
+                />
                 <div className="min-w-0 flex-1">
                   <p className="break-words font-medium">{project.name}</p>
-                  <p className="break-words text-sm text-muted-foreground">{project.field}</p>
+                  <p className="break-words text-sm text-muted-foreground">
+                    {project.field}
+                  </p>
                 </div>
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-muted-foreground"
+                />
               </div>
               <div className="flex flex-wrap items-center gap-2 pl-8">
                 <ProjectStatusLabel status={project.status} />
                 <ProjectArchiveLabel archived={project.archived_at !== null} />
-                <span className="text-xs text-muted-foreground">{project.currency ?? "No currency"}</span>
-                <span className="text-xs text-muted-foreground">{project.startDate ?? "No start date"}</span>
+                <span className="text-xs text-muted-foreground">
+                  {project.currency ?? "No currency"}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {project.startDate ?? "No start date"}
+                </span>
               </div>
             </Link>
           </li>
