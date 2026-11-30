@@ -49,6 +49,7 @@ export const wellListResponseSchema = z.strictObject({
     has_next: z.boolean(),
   }),
 });
+export type WellListResponse = z.infer<typeof wellListResponseSchema>;
 
 const wellDateSchema = z.iso
   .date()

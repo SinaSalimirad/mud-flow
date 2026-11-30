@@ -6,6 +6,7 @@ import { DomainError } from "../../lib/errors/domain-error";
 
 const table = getTableConfig(wells);
 const requiredFields = [
+  "project_id",
   "name",
   "designation",
   "well_type",

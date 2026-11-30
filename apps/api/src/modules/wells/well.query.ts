@@ -197,7 +197,10 @@ export async function findById(
 }
 
 /** Resolve the parent without locking; mutation guards must re-read the well after locking Project. */
-export async function findParentById(wellId: string, executor: Transaction) {
+export async function findParentById(
+  wellId: string,
+  executor: DB | Transaction = db,
+) {
   const [well] = await executor
     .select({ project_id: wells.project_id })
     .from(wells)
