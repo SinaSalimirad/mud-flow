@@ -35,6 +35,7 @@ export function gridTotals(wellId: string, input: InventoryGridQuery, tx: Transa
   return tx.select({
     product_id: movements.product_id,
     recorded_count: sql<number>`count(*) filter (where ${day})::integer`,
+    unpriced_used_rows: sql<number>`count(*) filter (where ${day} and ${movements.used} > 0 and ${movements.unit_price} is null)::integer`,
     received: total(movements.received, day),
     used: total(movements.used, day),
     backload: total(movements.backload, day),

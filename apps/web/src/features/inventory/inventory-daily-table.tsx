@@ -29,6 +29,7 @@ export function DailyInventoryTable({ rows, draft, editing, pending, onChange, o
           <th colSpan={3} className="border-r p-2 text-center" scope="colgroup">Month-to-date</th>
           <th colSpan={3} className="border-r p-2 text-center" scope="colgroup">Cumulative</th>
           <th rowSpan={2} className="min-w-24 border-r p-2 text-right" scope="col">Final stock</th>
+          <th rowSpan={2} className="min-w-28 border-r p-2 text-right" scope="col">Daily known cost</th>
           {editing && <th colSpan={3} className="p-2 text-center" scope="colgroup">New entry</th>}
         </tr>
         <tr className="border-b">
@@ -61,6 +62,7 @@ export function DailyInventoryTable({ rows, draft, editing, pending, onChange, o
           <td className="border-r p-2 text-right font-semibold tabular-nums text-primary">
             {display(row.final_stock)}{entry && <p className="text-[10px] font-normal text-muted-foreground">Recalculate on save</p>}
           </td>
+          <td className="border-r p-2 text-right text-xs tabular-nums">{row.daily_costs.map((cost) => <p key={cost.currency}>{cost.known_cost} {cost.currency}</p>)}{!row.daily_costs.length && <span>—</span>}{row.unpriced_used_rows > 0 && <p className="text-muted-foreground">Incomplete</p>}</td>
           {editing && <>
             <td className="border-r p-2">{editable && <EntryInput label={`${row.product.name}: price per package`} value={entry?.unit_price ?? ""} disabled={pending} onChange={(value) => onChange(id, "unit_price", value)} />}</td>
             <td className="border-r p-2">{editable && <EntryInput label={`${row.product.name}: currency`} value={entry?.currency ?? ""} numeric={false} disabled={pending} onChange={(value) => onChange(id, "currency", value)} />}</td>

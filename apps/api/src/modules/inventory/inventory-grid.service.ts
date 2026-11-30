@@ -4,6 +4,7 @@ import { DomainError } from "../../lib/errors/domain-error";
 import { requireWell, requireWritableWell } from "../wellbore/wellbore.service-helpers";
 import * as query from "./inventory-grid.query";
 import { findSection } from "./inventory.query";
+import { findProductCosts } from "./inventory-analytics.query";
 import { appendMovement, closing, serializeProduct } from "./inventory.service";
 
 export function previousCalendarDate(date: string) {
@@ -32,6 +33,16 @@ async function readGrid(wellId: string, input: InventoryGridQuery, tx: Transacti
   const first = byProduct(await query.dayBoundary(wellId, date, tx, false));
   const last = byProduct(await query.dayBoundary(wellId, date, tx, true));
   const totals = byProduct(await query.gridTotals(wellId, input, tx));
+  const costsByProduct = new Map<string, InventoryGridRow["daily_costs"]>();
+  if (products.length) {
+    const costs = await findProductCosts(wellId, { scope: "period", from: date, to: date, page: 1, page_size: 100 }, products.map((product) => product.id), tx);
+    for (const cost of costs) {
+      if (cost.currency === null) continue;
+      const entries = costsByProduct.get(cost.product_id) ?? [];
+      entries.push({ currency: cost.currency, known_cost: cost.known_cost });
+      costsByProduct.set(cost.product_id, entries);
+    }
+  }
   const yesterday = previousCalendarDate(date);
   const rows: InventoryGridRow[] = products.map((product) => {
     const id = product.id;
@@ -53,6 +64,7 @@ async function readGrid(wellId: string, input: InventoryGridQuery, tx: Transacti
       received: recorded ? sum?.received ?? null : null,
       used: recorded ? sum?.used ?? null : null,
       backload: recorded ? sum?.backload ?? null : null,
+      daily_costs: costsByProduct.get(id) ?? [], unpriced_used_rows: sum?.unpriced_used_rows ?? 0,
       section_used: sum?.section_used ?? "0.000",
       monthly_received: sum?.monthly_received ?? "0.000", monthly_used: sum?.monthly_used ?? "0.000",
       monthly_backload: sum?.monthly_backload ?? "0.000",

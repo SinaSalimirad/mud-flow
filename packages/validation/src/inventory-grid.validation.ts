@@ -42,6 +42,8 @@ export const inventoryGridRowSchema = z.strictObject({
   received: decimal.nullable(),
   used: decimal.nullable(),
   backload: decimal.nullable(),
+  daily_costs: z.array(z.strictObject({ currency: z.string().regex(/^[A-Z]{3}$/), known_cost: z.string().regex(/^\d+\.\d{7}$/) })),
+  unpriced_used_rows: z.number().int().nonnegative(),
   section_used: decimal,
   monthly_received: decimal,
   monthly_used: decimal,

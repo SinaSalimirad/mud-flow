@@ -45,6 +45,34 @@ async function seedMovements(tx: Transaction, productId: string) {
   }
 }
 
+async function seedAdditionalProducts(tx: Transaction, products: { id: string; code: string }[]) {
+  // Synthetic multi-product grid fixture; only newly created products are initialized.
+  const examples = [
+    { code: "DEMO-P02", initial: 5, dayOneUsed: 0, dayTwoUsed: 0 },
+    { code: "DEMO-P03", initial: 80, dayOneUsed: 6, dayTwoUsed: 1 },
+    { code: "DEMO-P12", initial: 170, dayOneUsed: 7, dayTwoUsed: 3 },
+    { code: "DEMO-P23", initial: 150, dayOneUsed: 18, dayTwoUsed: 4 },
+  ];
+  const [section] = await tx.select().from(sections).where(and(eq(sections.well_id, demoWellId), eq(sections.planned_section_td_m, 3800), eq(sections.planned_hole_diameter_inch, 8.5))).limit(1);
+  for (const example of examples) {
+    const product = products.find((row) => row.code === example.code);
+    if (!product) continue;
+    let opening = example.initial;
+    for (const [report_date, used] of [["2026-07-31", 0], ["2026-08-01", example.dayOneUsed], ["2026-08-02", example.dayTwoUsed]] as const) {
+      const closing = calculateFinalStock(opening, 0, used, 0);
+      if (closing === null) throw new Error("Invalid demo stock.");
+      await tx.insert(inventoryMovements).values({
+        well_id: demoWellId, product_id: product.id, report_date, sequence: 1, initial_stock: opening,
+        received: 0, used, backload: 0, unit_price: null, currency: null,
+        section_id: section?.id ?? null,
+        section_label: section ? `${section.planned_hole_diameter_inch} in · TD ${section.planned_section_td_m} m` : null,
+        note: "Fictional multi-product grid fixture",
+      });
+      opening = closing;
+    }
+  }
+}
+
 export async function seedInventory() {
   try {
     return await db.transaction(async (tx) => {
@@ -54,6 +82,7 @@ export async function seedInventory() {
       // Only seed movements for a newly created product; never overwrite existing ledgers.
       const barite = created.find((product) => product.code === "DEMO-P01");
       if (barite) await seedMovements(tx, barite.id);
+      await seedAdditionalProducts(tx, created);
       return created.length;
     });
   } catch (error) {
