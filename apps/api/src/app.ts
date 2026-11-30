@@ -3,6 +3,7 @@ import { Elysia } from "elysia";
 import { env } from "./config/env";
 import { apiDocumentation } from "./config/openapi";
 import { httpErrorHandler } from "./lib/errors/http-error-handler";
+import { drillStringController } from "./modules/drill-string/drill-string.controller";
 import { projectsController } from "./modules/projects/projects.routes";
 import { geometryIntervalsController } from "./modules/wellbore/geometry/wellbore-geometry-interval.controller";
 import { geometryProgramSectionsController } from "./modules/wellbore/geometry/wellbore-geometry-program-section.controller";
@@ -21,7 +22,8 @@ export const app = new Elysia()
       .use(wellsController)
       .use(geometryIntervalsController)
       .use(geometryProgramSectionsController)
-      .use(surveyStationsController),
+      .use(surveyStationsController)
+      .use(drillStringController),
   );
 
 // The web app imports only this type (never the runtime code) so Eden can infer every route.

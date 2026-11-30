@@ -35,7 +35,7 @@ export const drillStringConfigurations = pgTable("drill_string_configurations", 
 
 export const drillStringComponents = pgTable("drill_string_components", {
   ...id,
-  configuration_id: uuid().notNull().references(() => drillStringConfigurations.id),
+  configuration_id: uuid().notNull(),
   position: integer().notNull(),
   name: varchar({ length: 255 }).notNull(),
   tool_type: drillStringToolType().notNull(),
@@ -46,6 +46,7 @@ export const drillStringComponents = pgTable("drill_string_components", {
   outer_diameter_inch: numeric({ precision: 10, scale: 6, mode: "number" }),
   inner_diameter_inch: numeric({ precision: 10, scale: 6, mode: "number" }),
 }, (table) => [
+  foreignKey({ name: "ds_component_configuration_fk", columns: [table.configuration_id], foreignColumns: [drillStringConfigurations.id] }),
   unique("ds_component_position_unique").on(table.configuration_id, table.position),
   check("ds_component_position_valid", sql`${table.position} BETWEEN 1 AND 200`),
   check("ds_component_name_nonblank", sql`${table.name} ~ '[^[:space:]]'`),
@@ -58,12 +59,13 @@ export const drillStringComponents = pgTable("drill_string_components", {
 
 export const drillStringBitDetails = pgTable("drill_string_bit_details", {
   ...id,
-  configuration_id: uuid().notNull().references(() => drillStringConfigurations.id),
+  configuration_id: uuid().notNull(),
   bit_type: varchar({ length: 255 }),
   bit_size_inch: numeric({ precision: 10, scale: 6, mode: "number" }),
   manufacturer: varchar({ length: 255 }),
   known_tfa_in2: numeric({ precision: 12, scale: 6, mode: "number" }),
 }, (table) => [
+  foreignKey({ name: "ds_bit_configuration_fk", columns: [table.configuration_id], foreignColumns: [drillStringConfigurations.id] }),
   unique("ds_bit_configuration_unique").on(table.configuration_id),
   check("ds_bit_type_nonblank", sql`${table.bit_type} IS NULL OR ${table.bit_type} ~ '[^[:space:]]'`),
   check("ds_bit_manufacturer_nonblank", sql`${table.manufacturer} IS NULL OR ${table.manufacturer} ~ '[^[:space:]]'`),
@@ -73,10 +75,11 @@ export const drillStringBitDetails = pgTable("drill_string_bit_details", {
 
 export const drillStringBitNozzles = pgTable("drill_string_bit_nozzles", {
   ...id,
-  bit_id: uuid().notNull().references(() => drillStringBitDetails.id),
+  bit_id: uuid().notNull(),
   size_32nd_inch: integer().notNull(),
   quantity: integer().notNull(),
 }, (table) => [
+  foreignKey({ name: "ds_nozzle_bit_fk", columns: [table.bit_id], foreignColumns: [drillStringBitDetails.id] }),
   unique("ds_nozzle_size_unique").on(table.bit_id, table.size_32nd_inch),
   check("ds_nozzle_size_valid", sql`${table.size_32nd_inch} BETWEEN 1 AND 256`),
   check("ds_nozzle_quantity_valid", sql`${table.quantity} BETWEEN 1 AND 100`),
