@@ -1,5 +1,31 @@
 import { z } from "zod";
 
+export const wellDesignations = [
+  "exploration",
+  "appraisal",
+  "development",
+  "injection",
+  "observation",
+] as const;
+export const wellTypes = ["vertical", "directional"] as const;
+export const wellStatuses = [
+  "ongoing",
+  "active",
+  "pending",
+  "finished",
+  "suspended",
+] as const;
+export const rigTypes = ["onshore", "offshore"] as const;
+
+export const wellDesignationSchema = z.enum(wellDesignations);
+export type WellDesignation = z.infer<typeof wellDesignationSchema>;
+export const wellTypeSchema = z.enum(wellTypes);
+export type WellType = z.infer<typeof wellTypeSchema>;
+export const wellStatusSchema = z.enum(wellStatuses);
+export type WellStatus = z.infer<typeof wellStatusSchema>;
+export const rigTypeSchema = z.enum(rigTypes);
+export type RigType = z.infer<typeof rigTypeSchema>;
+
 export const wellSummarySchema = z.strictObject({
   id: z.uuid(),
   name: z.string(),
