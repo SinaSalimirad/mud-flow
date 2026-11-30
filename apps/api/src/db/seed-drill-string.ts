@@ -8,6 +8,7 @@ import { demoWellId } from "./seed-data";
 
 const initialId = "d3500000-0000-4000-8000-000000000030";
 const revisionId = "d3500000-0000-4000-8000-000000000031";
+const hydraulicId = "d3500000-0000-4000-8000-000000000032";
 
 // Fictional examples for demonstrating the UI; not field measurements or operational designs.
 const initial = drillStringCreateSchema.parse({
@@ -41,6 +42,21 @@ const revision = drillStringCreateSchema.parse({
   },
 });
 
+// Idealized continuous tubular path; nozzle details are modeled at its terminal boundary.
+const hydraulic = drillStringCreateSchema.parse({
+  ...initial,
+  name: "Demo idealized hydraulic string",
+  description: "Fictional uniform tubular path with a terminal nozzle boundary, not a physical BHA design.",
+  downhole_pressure_loss_psi: 0,
+  bit: {
+    bit_type: "PDC",
+    bit_size_inch: 6.125,
+    manufacturer: null,
+    known_tfa_in2: null,
+    nozzles: [{ size_32nd_inch: 12, quantity: 3 }, { size_32nd_inch: 13, quantity: 2 }],
+  },
+});
+
 async function insertFixture(tx: Transaction, id: string, input: DrillStringCreate, version: number, predecessor: string | null) {
   const created = await tx.insert(drillStringConfigurations).values({
     id,
@@ -63,10 +79,14 @@ export async function seedDrillString() {
     return await db.transaction(async (tx) => {
       await requireWritableWell(demoWellId, tx);
       // An independent marker makes this additive to old demo seeds; never overwrite a saved chain.
-      if (!await insertFixture(tx, initialId, initial, 1, null)) return 0;
-      if (!await insertFixture(tx, revisionId, revision, 2, initialId))
-        throw new Error("The demo revision ID already exists without its initial configuration.");
-      return 2;
+      let count = 0;
+      if (await insertFixture(tx, initialId, initial, 1, null)) {
+        if (!await insertFixture(tx, revisionId, revision, 2, initialId))
+          throw new Error("The demo revision ID already exists without its initial configuration.");
+        count += 2;
+      }
+      if (await insertFixture(tx, hydraulicId, hydraulic, 1, null)) count++;
+      return count;
     });
   } catch (error) {
     if (error instanceof DomainError && ["WELL_ARCHIVED", "PROJECT_ARCHIVED", "WELL_NOT_FOUND", "PROJECT_NOT_FOUND"].includes(error.code)) {

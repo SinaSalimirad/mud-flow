@@ -9,6 +9,7 @@ import { demoWellId } from "./seed-data";
 const initialId = "d3500000-0000-4000-8000-000000000040";
 const revisionId = "d3500000-0000-4000-8000-000000000041";
 const duplexId = "d3500000-0000-4000-8000-000000000042";
+const hydraulicId = "d3500000-0000-4000-8000-000000000043";
 
 // Fictional configurations inspired by the dimensions in PEquip, not historical field records.
 const initial = pumpConfigurationCreateSchema.parse({
@@ -60,6 +61,19 @@ const duplex = pumpConfigurationCreateSchema.parse({
   ],
 });
 
+// Low-flow arithmetic fixture, not a recommendation for operating a mud pump.
+const hydraulic = pumpConfigurationCreateSchema.parse({
+  ...initial,
+  name: "Demo hydraulic low-flow scenario",
+  description: "Fictional nominal low flow selected to demonstrate the laminar correlation.",
+  standpipe_pressure_psi: null,
+  pumps: initial.pumps.map((pump, index) => ({
+    ...pump,
+    operating_state: index === 0 ? "running" : "stopped",
+    strokes_per_minute: index === 0 ? 5 : 0,
+  })),
+});
+
 async function insertFixture(tx: Transaction, id: string, input: PumpConfigurationCreate, revision: number, supersedesId: string | null) {
   const created = await tx.insert(pumpConfigurations).values({
     id, well_id: demoWellId, name: input.name, description: input.description,
@@ -81,6 +95,7 @@ export async function seedPumps() {
         count += 2;
       }
       if (await insertFixture(tx, duplexId, duplex, 1, null)) count++;
+      if (await insertFixture(tx, hydraulicId, hydraulic, 1, null)) count++;
       return count;
     });
   } catch (error) {
