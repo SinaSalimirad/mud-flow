@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, Compass, Database, Droplets, FileText, Layers, Lock, Waves } from "lucide-react";
+import { ArrowUpRight, Compass, Database, Droplets, FileText, Gauge, Layers, Lock, Waves } from "lucide-react";
 import type { WellSummary } from "validation";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -57,6 +57,11 @@ export function WellEngineeringModules({ well, unavailable }: { well: WellSummar
           <Database className="size-6 text-primary" />
           <div><h3 className="font-medium">Product &amp; Inventory</h3><p className="text-sm text-muted-foreground">Chemical stock and monthly, section and cumulative consumption.</p></div>
           <Link to="/wells/$wellId/inventory" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>{unavailable ? "View history" : "Open inventory"} <ArrowUpRight /></Link>
+        </Card>
+        <Card className="space-y-3 p-4">
+          <Gauge className="size-6 text-primary" />
+          <div><h3 className="font-medium">Hydraulics</h3><p className="text-sm text-muted-foreground">Unsaved circulation preview with current geometry and selected revisions.</p></div>
+          <Link to="/wells/$wellId/hydraulics" params={{ wellId: well.id }} className={buttonVariants({ variant: "outline" })}>Open preview <ArrowUpRight /></Link>
         </Card>
         {futureModules.map(({ name, description, icon: Icon }) => (
           <Card key={name} className="space-y-3 p-4">

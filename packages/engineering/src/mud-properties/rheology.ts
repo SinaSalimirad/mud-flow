@@ -1,6 +1,6 @@
 import type { MudPropertyCalculation, MudPropertyConfigurationCreate, MudPropertySample } from "validation";
 
-function calculateSample(sample: MudPropertySample, position: number): MudPropertyCalculation["samples"][number] {
+export function calculateSample(sample: MudPropertySample, position: number): MudPropertyCalculation["samples"][number] {
   const issues: MudPropertyCalculation["samples"][number]["issues"] = [];
   const high = sample.rpm_600;
   const low = sample.rpm_300;

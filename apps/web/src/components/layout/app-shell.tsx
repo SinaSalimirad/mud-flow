@@ -5,6 +5,7 @@ import {
   Droplets,
   FileText,
   FolderOpen,
+  Gauge,
   Layers,
   Moon,
   PanelLeft,
@@ -40,6 +41,7 @@ export function AppShell() {
   const inMudPits = useRouterState({ select: (state) => state.location.pathname === "/mud-pits" || /^\/wells\/[^/]+\/mud-pits\/?$/.test(state.location.pathname) });
   const inMudProperties = useRouterState({ select: (state) => state.location.pathname === "/mud-properties" || /^\/wells\/[^/]+\/mud-properties\/?$/.test(state.location.pathname) });
   const inInventory = useRouterState({ select: (state) => state.location.pathname === "/inventory" || /^\/wells\/[^/]+\/inventory\/?$/.test(state.location.pathname) });
+  const inHydraulics = useRouterState({ select: (state) => state.location.pathname === "/hydraulics" || /^\/wells\/[^/]+\/hydraulics\/?$/.test(state.location.pathname) });
   const [dark, setDark] = useState(initialDark);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEffect(() => {
@@ -69,7 +71,7 @@ export function AppShell() {
             </p>
           </div>
         </Link>
-        <nav aria-label="Main navigation" className="space-y-1 p-3">
+        <nav aria-label="Main navigation" className="min-h-0 flex-1 overflow-y-auto space-y-1 p-3">
           <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Workspace
           </p>
@@ -150,6 +152,9 @@ export function AppShell() {
           >
             <Database />
             Product &amp; Inventory
+          </Link>
+          <Link to="/hydraulics" className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start", inHydraulics && "bg-sidebar-accent text-sidebar-accent-foreground")} onClick={() => setSidebarOpen(false)}>
+            <Gauge /> Hydraulics
           </Link>
           <p className="px-3 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Coming later
