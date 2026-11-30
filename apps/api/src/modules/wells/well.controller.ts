@@ -13,6 +13,6 @@ export const wellsController = new Elysia({
     operationId: "listWells",
     summary: "List wells for workspace selection",
     description:
-      "Paginated non-archived wells and projects, ordered by well name and ID.",
+      "Paginated non-archived wells and projects, optionally filtered by project ID, ordered by well name and ID.",
   },
 });

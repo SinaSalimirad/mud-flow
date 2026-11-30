@@ -3,6 +3,7 @@ import { DomainError } from "./domain-error";
 
 function domainStatus(code: string) {
   switch (code) {
+    case "PROJECT_NOT_FOUND":
     case "WELL_NOT_FOUND":
     case "GEOMETRY_INTERVAL_NOT_FOUND":
     case "GEOMETRY_PROGRAM_SECTION_NOT_FOUND":
@@ -12,6 +13,7 @@ function domainStatus(code: string) {
     case "DUPLICATE_SURVEY_STATION":
     case "RESOURCE_IN_USE":
       return 409;
+    case "INVALID_PROJECT":
     case "INVALID_GEOMETRY_INTERVAL":
     case "INVALID_GEOMETRY_PROGRAM_SECTION":
     case "INVALID_SURVEY_STATION":

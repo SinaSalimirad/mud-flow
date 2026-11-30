@@ -13,9 +13,13 @@ export const apiDocumentation = openapi({
       title: "MudFlow API",
       version: "1",
       description:
-        "Controlled development environments only. Authentication and authorization are not implemented. This API is not ready for public or multi-tenant production access. Responses are persisted records and arrays without an envelope; engineering numbers remain numeric and timestamps are ISO strings.",
+        "Controlled development environments only. Authentication and authorization are not implemented. This API is not ready for public or multi-tenant production access. Single-resource responses are persisted records; paginated collections include data and meta; engineering numbers remain numeric and timestamps are ISO strings.",
     },
     tags: [
+      {
+        name: "Projects",
+        description: "Project management in controlled development environments.",
+      },
       {
         name: "Wellbore Geometry",
         description:

@@ -10,6 +10,7 @@ export type WellSummary = z.infer<typeof wellSummarySchema>;
 export const wellListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(100_000).default(1),
   page_size: z.coerce.number().int().min(1).max(100).default(20),
+  project_id: z.uuid().optional(),
 });
 export type WellListQuery = z.infer<typeof wellListQuerySchema>;
 
